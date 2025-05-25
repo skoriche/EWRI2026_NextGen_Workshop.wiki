@@ -18,7 +18,7 @@ Specifically, participants will:
 - Explore tools and methods for effectively sharing and managing calibrated parameters within a collaborative environment.
 - Engage with peers and instructors to discuss challenges and best practices in hydrological model calibration and parameter estimation.
 
-![End-to-end visual representation of the NextGen In A Box (NGIAB) ecosystem's hydrological simulation workflow, detailing phases for data preparation, model simulation, parameter calibration, and output analysis steps.](./Information/figures/Workflow-Figure.png)
+![End-to-end visual representation of the NextGen In A Box (NGIAB) ecosystem's hydrological simulation workflow, detailing phases for data preparation, model simulation, parameter calibration, and output analysis steps.](https://raw.githubusercontent.com/skoriche/NGIAB-Calibration-DevCon25/main/Information/figures/Workflow-Figure.png)
 
 _Figure 1: End-to-end visual representation of the NextGen In A Box (NGIAB) ecosystem's hydrological simulation workflow, detailing phases for data preparation, model simulation, parameter calibration, and output analysis steps._
 
