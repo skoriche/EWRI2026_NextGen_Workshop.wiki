@@ -87,6 +87,12 @@ uv --version
 
 ## Quick Start Steps
 
+### 0. Connect to JetStream (ssh-ing)
+To connect to your instance, use the following command in your Unix terminal:
+```bash
+ssh -L 5906:localhost:5906 exouser@IP-ADDRESS #000.000.000.000   
+```
+
 ### 1. Get the Workshop Data
 
 **On Jetstream Virtual Machines:**
