@@ -2,21 +2,28 @@
 
 Welcome to the GitHub Wiki for the CIROH DevCon 2025 workshop: **"How do I calibrate, regionalize and share the calibrated parameters in a NextGen Framework ecosystems"**.
 
+## Workshop Details
+
 * **Date**: Thursday, May 29, 2025
 * **Time**: 1:30 PM – 3:00 PM (US Eastern Time)
-* **Address**: UVM Dudley H. Davis Center – Level 4, 590 Main Street, Burlington, VT 05405
-* **Organized by the [Cooperative Institute for Research to Operations in Hydrology - CIROH](https://ciroh.ua.edu/devconference/)**
+* **Location**: UVM Dudley H. Davis Center – Level 4, 590 Main Street, Burlington, VT 05405
+* **Organized by**: [Cooperative Institute for Research to Operations in Hydrology - CIROH](https://ciroh.ua.edu/devconference/)
+
+> 🚀 **Ready to start?** Jump to our [**Quickstart Guide**](Quickstart-Guide) to begin calibrating in minutes!
 
 ## Workshop Purpose
 
 This workshop offers a comprehensive guide to hydrological model calibration, regionalization, and parameter sharing within the NextGen In A Box (NGIAB) ecosystem. Participants will gain hands-on experience calibrating models using open-source tools and pre-made data with NGIAB and NGEN-Cal Docker images.
 
-Specifically, participants will:
-- Understand the fundamentals and theoretical underpinnings of model calibration, including its role in improving hydrological model accuracy.
-- Learn the theoretical basis of regionalization techniques for applying calibrated parameters to improve predictions in ungauged basins.
-- Gain hands-on experience with the step-by-step process of setting up and executing a full model calibration workflow within the NextGen/NGIAB ecosystem, utilizing open-source tools and pre-configured datasets.
-- Explore tools and methods for effectively sharing and managing calibrated parameters within a collaborative environment.
-- Engage with peers and instructors to discuss challenges and best practices in hydrological model calibration and parameter estimation.
+### Learning Objectives
+
+By the end of this workshop, participants will:
+
+- ✅ **Understand calibration fundamentals** - Learn the theoretical underpinnings of model calibration and its role in improving hydrological model accuracy
+- ✅ **Master regionalization techniques** - Discover how to apply calibrated parameters to improve predictions in ungauged basins
+- ✅ **Gain hands-on experience** - Complete a full model calibration workflow within the NextGen/NGIAB ecosystem using open-source tools
+- ✅ **Learn parameter sharing** - Explore tools and methods for effectively managing calibrated parameters in collaborative environments
+- ✅ **Engage with experts** - Discuss challenges and best practices with peers and instructors
 
 ![End-to-end visual representation of the NextGen In A Box (NGIAB) ecosystem's hydrological simulation workflow, detailing phases for data preparation, model simulation, parameter calibration, and output analysis steps.](https://raw.githubusercontent.com/skoriche/NGIAB-Calibration-DevCon25/main/Information/figures/Workflow-Figure.png)
 
@@ -24,12 +31,29 @@ _Figure 1: End-to-end visual representation of the NextGen In A Box (NGIAB) ecos
 
 ## Navigation
 
-* [What is NextGen?](What-is-NextGen)
-* [Workshop Materials](Workshop-Materials)
-* [Step-by-Step Instruction (Using Ready-made Data and Docker Images)](Step-by-Step-Instructions)
-* [Tools and Modules](Tools-and-Modules)
-* [Workflow Process](Workflow-Process)
-* [Pre-Workshop Checklist](Pre-Workshop-Checklist)
-* [Development Setup](Development-Setup)
-* [Contact](Contact)
-* [Acknowledgment](Acknowledgment)
+### Get Started Quickly
+* [**🚀 Quickstart Guide**](Quickstart-Guide) - Start calibrating in minutes!
+
+### Workshop Resources
+* [What is NextGen?](What-is-NextGen) - Understanding the framework
+* [Workshop Materials](Workshop-Materials) - Slides and datasets
+* [Pre-Workshop Checklist](Pre-Workshop-Checklist) - Setup requirements
+
+### Detailed Instructions
+* [Step-by-Step Instructions](Step-by-Step-Instructions) - Comprehensive tutorial
+* [Tools and Modules](Tools-and-Modules) - Understanding the components
+* [Workflow Process](Workflow-Process) - How everything fits together
+
+### Advanced Topics
+* [Development Setup](Development-Setup) - Modify and extend the tools
+* [Directory Structure](Directory-Structure) - Understanding file organization
+
+### Support
+* [Contact](Contact) - Get help and support
+* [Acknowledgment](Acknowledgment) - Credits and funding
+
+---
+
+**New to hydrological model calibration?** Start with [What is NextGen?](What-is-NextGen) to understand the framework, then move to the [Quickstart Guide](Quickstart-Guide) for hands-on experience.
+
+**Experienced users?** Jump straight to the [Quickstart Guide](Quickstart-Guide) or [Step-by-Step Instructions](Step-by-Step-Instructions) for detailed workflows.

@@ -1,119 +1,254 @@
 # Step-by-Step Instructions
 
-This section guides you through the calibration workshop using the provided datasets and Docker images.
+This section provides detailed guidance through the calibration workshop using the provided datasets and Docker images.
+
+> 💡 **New to the workshop?** Check out our [Quickstart Guide](Quickstart-Guide) for a faster path to get up and running!
 
 ## Setting Up Your Environment
 
-1. Ensure you have [Docker](https://docs.docker.com/engine/install/) and [UV](https://docs.astral.sh/uv/getting-started/installation/) installed on your system.
+### Prerequisites Installation
 
-2. Clone the workshop repository:
+1. **Install Docker and UV** - Ensure you have [Docker](https://docs.docker.com/engine/install/) and [UV](https://docs.astral.sh/uv/getting-started/installation/) installed on your system.
+
+2. **Get the Workshop Data** - There are two ways to access the workshop data:
+
+   **Option A: Jetstream Virtual Machines (Workshop Participants)**
    ```bash
-   git clone https://github.com/skoriche/NGIAB-Calibration-DevCon25.git
-   cd NGIAB-Calibration-DevCon25
+   # Navigate to the pre-installed data directory
+   cd /home/exouser/workshop/calibration/provo-10154200
    ```
 
-3. Navigate to the workshop data directory:
+   **Option B: Download Data (Local/Other Systems)**
    ```bash
-   cd Data/Provo_River
+   # Download and extract the workshop data
+   wget https://communityhydrofabric.s3.us-east-1.amazonaws.com/example_data/provo-10154200.tar.gz
+   tar -xzf provo-10154200.tar.gz
+   cd provo-10154200
    ```
+
+3. **Verify Data Structure** - Ensure you have the necessary files:
+   ```bash
+   ls -la
+   # You should see: config/, forcings/, metadata/, outputs/
+   ```
+
+## Understanding the Dataset
+
+The workshop uses data for **USGS gauge 10154200 (Provo River)**. This dataset has been pre-processed and includes:
+
+- **Hydrofabric data**: Catchment and network information
+- **Forcing data**: Meteorological inputs (AORC data)
+- **Model configurations**: Pre-configured NextGen model setup
+- **Observation data**: Streamflow observations for calibration
 
 ## Creating a Calibration Configuration
 
-For this workshop, we'll be using data for USGS gauge 10154200 (Provo River). The data package has already been prepared for you.
-
-1. Create a calibration configuration using the `ngiab-cal` tool:
+1. **Generate the calibration setup**:
    ```bash
    uvx ngiab-cal . -g 10154200
    ```
 
    This command will:
    - Create a `calibration` directory
-   - Copy and prepare the necessary configuration files
-   - Set up the observation data file
+   - Copy and prepare necessary configuration files
+   - Set up observation data files
+   - Generate calibration-specific configurations
 
-2. Examine the created calibration directory structure:
+2. **Examine the created structure**:
    ```bash
    ls -la calibration/
    ```
 
-3. Open and review the `ngen_cal_conf.yaml` file in the calibration directory:
+   You should see:
+   ```
+   calibration/
+   ├── crosswalk.json
+   ├── ngen_cal_conf.yaml      # Main calibration configuration
+   ├── obs_hourly_discharge.csv # Observation data
+   ├── realization.json        # Model configuration
+   └── troute.yaml            # Routing configuration
+   ```
+
+3. **Review the calibration configuration**:
    ```bash
    less calibration/ngen_cal_conf.yaml
    ```
 
-   This file contains the calibration settings, including:
-   - Parameter ranges
-   - Objective function settings
-   - Paths to observation data
-   - Iterations count
-   - Time periods for calibration
+   Key settings in this file include:
+   - **Parameter ranges**: Min/max values for calibration parameters
+   - **Objective function**: Metrics used to evaluate model performance
+   - **Time periods**: Calibration and validation time windows
+   - **Algorithm settings**: DDS (Dynamic Dimensioned Search) parameters
 
-4. Check the observation data file:
+4. **Check observation data**:
    ```bash
    head calibration/obs_hourly_discharge.csv
    ```
 
 ## Running the Calibration Process
 
-1. Run the calibration with 50 iterations:
-   ```bash
-   uvx ngiab-cal . -g 10154200 --run -i 50
-   ```
+### Quick Test Run (Recommended for Learning)
 
-   This will:
-   - Start the Docker container with the calibration environment
-   - Execute the calibration process
-   - Store outputs in the calibration/Output directory
+For a quick test to understand the workflow:
 
-2. Monitor the calibration progress:
-   ```bash
-   tail -f calibration/Output/Calibration_Run/ngen_*/ngen.log
-   ```
+```bash
+uvx ngiab-cal . -g 10154200 --run -i 4
+```
 
-3. Examine the calibration results after completion:
-   ```bash
-   ls -la calibration/Output/Calibration_Run/ngen_*/Plot_Iteration/
-   ```
+This runs a 4-iteration calibration (takes ~12 minutes with 16 cores).
 
-4. The plots in this directory show the progress of the calibration, including:
-   - Parameter values over iterations
-   - Objective function improvements
-   - Hydrograph comparisons
-   - Flow duration curves
+### Full Calibration Run
+
+For a more thorough calibration:
+
+```bash
+uvx ngiab-cal . -g 10154200 --run -i 100
+```
+
+This runs 100 iterations (varies with system resources but iteration time is consistent enough to estimate the total time required).
+
+### Advanced Configuration Options
+
+You can customize the calibration with additional parameters:
+
+```bash
+# Specify warmup period (days) and calibration/validation split
+uvx ngiab-cal . -g 10154200 --run -i 50 -w 365 --calibration_ratio 0.7
+
+# Force recreation of calibration config
+uvx ngiab-cal . -g 10154200 -f --run -i 50
+```
+
+**Parameter explanations:**
+- `-i, --iterations`: Number of calibration iterations (default: 100)
+- `-w, --warmup`: Warmup period in days (default: 365)
+- `--calibration_ratio`: Split between calibration and validation (0.7 = 70% calibration, 30% validation)
+- `-f, --force`: Overwrite existing calibration configuration
+
+## Monitoring Calibration Progress
+
+### Real-time Monitoring
+
+While calibration is running, monitor progress:
+
+```bash
+# Watch the main calibration log
+tail -f calibration/Output/Calibration_Run/ngen_*/ngen.log
+
+# Check calibration status
+ls calibration/Output/Calibration_Run/
+```
+
+### Understanding Log Output
+
+The calibration log shows:
+- Parameter values for each iteration
+- Objective function improvements
+- Model performance metrics (NSE, RMSE, etc.)
+- Convergence information
+
+## Examining Calibration Results
+
+### Generated Plots and Outputs
+
+After calibration completes, examine the results:
+
+```bash
+# List all generated plots
+ls -la calibration/Output/Calibration_Run/ngen_*/Plot_Iteration/
+```
+
+**Key output files:**
+
+- `*_hydrograph_iteration.png`: Comparison of simulated vs observed streamflow
+- `*_param_iteration.png`: Parameter evolution through iterations
+- `*_objfun_iteration.png`: Objective function improvement
+- `*_fdc_iteration.png`: Flow duration curve comparison
+- `*_metrics_iteration.csv`: Performance metrics for each iteration
+
+### Parameter Results
+
+View the final calibrated parameters:
+
+```bash
+# Show the best parameters from calibration
+cat calibration/Output/Calibration_Run/ngen_*/*_params_iteration.csv | tail -n 1
+
+# View the calibrated parameters file
+cat config/calibrated_params.json
+```
+
+### Performance Metrics
+
+Check calibration performance:
+
+```bash
+# View metrics evolution
+head -5 calibration/Output/Calibration_Run/ngen_*/*_metrics_iteration.csv
+tail -5 calibration/Output/Calibration_Run/ngen_*/*_metrics_iteration.csv
+```
 
 ## Applying Calibrated Parameters
 
-Once the calibration is complete, you can copy the calibrated parameters back to your model configuration:
+The calibration process automatically creates updated configuration files with the best parameters:
 
-1. View the best parameters from the calibration:
-   ```bash
-   cat calibration/Output/Calibration_Run/ngen_*/*_params_iteration.csv | tail -n 1
-   ```
+1. **Calibrated parameters**: `config/calibrated_params.json`
+2. **Updated model configs**: Individual catchment configuration files in `config/cat_config/`
 
-2. The calibration process creates a `calibrated_params.json` file that can be used for future model runs:
-   ```bash
-   ls -la config/
-   cat config/calibrated_params.json
-   ```
+These can be used for future model runs with the calibrated parameters.
 
-## Validation Run
+## Running Validation
 
-After calibration, you can run a validation using the calibrated parameters:
+After calibration, you can run validation using the calibrated parameters:
 
-1. Check the validation configuration:
+1. **Check validation setup**:
    ```bash
    ls -la calibration/Output/Validation_Run/
    ```
 
-2. Run the validation:
+2. **Run validation** (if validation scripts are available):
    ```bash
    cd calibration/Output/Validation_Run/
-   ./validation.sh
+   # Follow validation-specific instructions
    ```
 
-3. Examine the validation results:
-   ```bash
-   ls -la Validation_Output/
-   ```
+## Interpreting Results
+
+### Good Calibration Indicators
+
+- **Objective function improvement**: Should decrease over iterations
+- **Parameter convergence**: Parameters should stabilize toward the end
+- **Visual fit**: Hydrograph should match observed data reasonably well
+- **Performance metrics**: NSE > 0.5, lower RMSE values
+
+### Common Issues and Solutions
+
+**Poor convergence:**
+- Increase iterations (`-i 200`)
+- Check parameter bounds in `ngen_cal_conf.yaml`
+- Verify observation data quality
+
+**High computational time:**
+- Start with fewer iterations for testing
+- Use smaller calibration periods
+- Check system resources (Docker memory/CPU limits)
+
+**Calibration fails to start:**
+- Verify Docker is running: `docker ps`
+- Check data structure: `ls config/ forcings/`
+- Review error logs: `tail calibration/Output/Calibration_Run/ngen_*/ngen.log`
+
+## Next Steps
+
+1. **Experiment with parameters**: Modify `calibration/ngen_cal_conf.yaml` and re-run
+2. **Try different time periods**: Adjust calibration and validation periods
+3. **Explore regionalization**: Apply calibrated parameters to nearby ungauged basins
+4. **Development**: See [Development Setup](Development-Setup) for code modifications
+
+---
+
+For a quicker start, see our [Quickstart Guide](Quickstart-Guide).
+
+For understanding the underlying workflow, see [Workflow Process](Workflow-Process).
 
 [Back to Home](Home)
