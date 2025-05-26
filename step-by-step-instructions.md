@@ -44,7 +44,7 @@ The workshop uses data for **USGS gauge 10154200 (Provo River)**. This dataset h
 
 1. **Generate the calibration setup**:
    ```bash
-   uvx ngiab-cal provo-10154200 -g 10154200
+   uvx ngiab-cal provo-10154200 -g 10154200 -i 4
    ```
 
    This command will:
@@ -132,10 +132,10 @@ While calibration is running, monitor progress:
 
 ```bash
 # Watch the main calibration log
-tail -f calibration/Output/Calibration_Run/ngen_*/ngen.log
+tail -f provo-10154200/calibration/Output/Calibration_Run/ngen_*/ngen.log
 
 # Check calibration status
-ls calibration/Output/Calibration_Run/
+ls provo-10154200/calibration/Output/Calibration_Run/
 ```
 
 ### Understanding Log Output
@@ -154,7 +154,7 @@ After calibration completes, examine the results:
 
 ```bash
 # List all generated plots
-ls -la calibration/Output/Calibration_Run/ngen_*/Plot_Iteration/
+ls -la provo-10154200/calibration/Output/Calibration_Run/ngen_*/Plot_Iteration/
 ```
 
 **Key output files:**
@@ -171,10 +171,10 @@ View the final calibrated parameters:
 
 ```bash
 # Show the best parameters from calibration
-cat calibration/Output/Calibration_Run/ngen_*/*_params_iteration.csv | tail -n 1
+cat provo-10154200/calibration/Output/Calibration_Run/ngen_*/*_params_iteration.csv | tail -n 1
 
 # View the calibrated parameters file
-cat config/calibrated_params.json
+cat provo-10154200/config/calibrated_params.json
 ```
 
 ### Performance Metrics
@@ -183,16 +183,16 @@ Check calibration performance:
 
 ```bash
 # View metrics evolution
-head -5 calibration/Output/Calibration_Run/ngen_*/*_metrics_iteration.csv
-tail -5 calibration/Output/Calibration_Run/ngen_*/*_metrics_iteration.csv
+head -5 provo-10154200/calibration/Output/Calibration_Run/ngen_*/*_metrics_iteration.csv
+tail -5 provo-10154200/calibration/Output/Calibration_Run/ngen_*/*_metrics_iteration.csv
 ```
 
 ## Applying Calibrated Parameters
 
 The calibration process automatically creates updated configuration files with the best parameters:
 
-1. **Calibrated parameters**: `config/calibrated_params.json`
-2. **Updated model configs**: Individual catchment configuration files in `config/cat_config/`
+1. **Calibrated parameters**: `provo-10154200/config/calibrated_params.json`
+2. **Updated model configs**: Individual catchment configuration files in `provo-10154200/config/cat_config/`
 
 These can be used for future model runs with the calibrated parameters.
 
@@ -202,12 +202,12 @@ After calibration, you can run validation using the calibrated parameters:
 
 1. **Check validation setup**:
    ```bash
-   ls -la calibration/Output/Validation_Run/
+   ls -la provo-10154200/calibration/Output/Validation_Run/
    ```
 
 2. **Run validation** (if validation scripts are available):
    ```bash
-   cd calibration/Output/Validation_Run/
+   cd provo-10154200/calibration/Output/Validation_Run/
    # Follow validation-specific instructions
    ```
 
@@ -239,7 +239,7 @@ After calibration, you can run validation using the calibrated parameters:
 
 ## Next Steps
 
-1. **Experiment with parameters**: Modify `calibration/ngen_cal_conf.yaml` and re-run
+1. **Experiment with parameters**: Modify `provo-10154200/calibration/ngen_cal_conf.yaml` and re-run
 2. **Try different time periods**: Adjust calibration and validation periods
 3. **Explore regionalization**: Apply calibrated parameters to nearby ungauged basins
 4. **Development**: See [Development Setup](Development-Setup) for code modifications
