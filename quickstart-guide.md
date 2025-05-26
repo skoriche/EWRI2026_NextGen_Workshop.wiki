@@ -126,10 +126,10 @@ While calibration is running, you can monitor progress in another terminal:
 
 ```bash
 # Watch the calibration log
-tail -f calibration/Output/Calibration_Run/ngen_*/ngen.log
+tail -f provo-10154200/calibration/Output/Calibration_Run/ngen_*/ngen.log
 
 # Check if calibration is complete
-ls calibration/Output/Calibration_Run/*_Calib_Run_Complete
+ls provo-10154200/calibration/Output/Calibration_Run/*_Calib_Run_Complete
 ```
 
 ### 5. View Results
@@ -138,13 +138,13 @@ Once complete, examine the calibration outputs:
 
 ```bash
 # View calibration plots
-ls calibration/Output/Calibration_Run/ngen_*/Plot_Iteration/
+ls provo-10154200/calibration/Output/Calibration_Run/ngen_*/Plot_Iteration/
 
 # Check final parameters
 cat calibration/Output/Calibration_Run/ngen_*/*_params_iteration.csv | tail -n 1
 
 # View calibrated parameters file
-cat config/calibrated_params.json
+cat provo-10154200/config/calibrated_params.json
 ```
 
 ## Understanding the Output
@@ -159,9 +159,9 @@ The calibration process generates several types of output:
 ## Next Steps
 
 - **Examine Plots**: Look at the hydrograph and parameter plots to understand calibration performance
-- **Adjust Parameters**: Edit `calibration/ngen_cal_conf.yaml` to modify calibration settings
+- **Adjust Parameters**: Edit `provo-10154200/calibration/ngen_cal_conf.yaml` to modify calibration settings
 - **Run Validation**: The calibration automatically creates validation configurations
-- **Apply Results**: Use the calibrated parameters in `config/calibrated_params.json` for future runs
+- **Apply Results**: Use the calibrated parameters in `provo-10154200/config/calibrated_params.json` for future runs
 
 ## Troubleshooting
 

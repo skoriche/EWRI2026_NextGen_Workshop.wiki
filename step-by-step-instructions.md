@@ -15,7 +15,7 @@ This section provides detailed guidance through the calibration workshop using t
    **Option A: Jetstream Virtual Machines (Workshop Participants)**
    ```bash
    # Navigate to the pre-installed data directory
-   cd /home/exouser/workshop/calibration/provo-10154200
+   cd /home/exouser/workshop/calibration/
    ```
 
    **Option B: Download Data (Local/Other Systems)**
@@ -23,12 +23,11 @@ This section provides detailed guidance through the calibration workshop using t
    # Download and extract the workshop data
    wget https://communityhydrofabric.s3.us-east-1.amazonaws.com/example_data/provo-10154200.tar.gz
    tar -xzf provo-10154200.tar.gz
-   cd provo-10154200
    ```
 
 3. **Verify Data Structure** - Ensure you have the necessary files:
    ```bash
-   ls -la
+   ls -la provo-10154200
    # You should see: config/, forcings/, metadata/, outputs/
    ```
 
@@ -45,7 +44,7 @@ The workshop uses data for **USGS gauge 10154200 (Provo River)**. This dataset h
 
 1. **Generate the calibration setup**:
    ```bash
-   uvx ngiab-cal . -g 10154200
+   uvx ngiab-cal provo-10154200 -g 10154200
    ```
 
    This command will:
@@ -56,7 +55,7 @@ The workshop uses data for **USGS gauge 10154200 (Provo River)**. This dataset h
 
 2. **Examine the created structure**:
    ```bash
-   ls -la calibration/
+   ls -la provo-10154200/calibration/
    ```
 
    You should see:
@@ -71,7 +70,7 @@ The workshop uses data for **USGS gauge 10154200 (Provo River)**. This dataset h
 
 3. **Review the calibration configuration**:
    ```bash
-   less calibration/ngen_cal_conf.yaml
+   less provo-10154200/calibration/ngen_cal_conf.yaml
    ```
 
    Key settings in this file include:
@@ -82,7 +81,7 @@ The workshop uses data for **USGS gauge 10154200 (Provo River)**. This dataset h
 
 4. **Check observation data**:
    ```bash
-   head calibration/obs_hourly_discharge.csv
+   head provo-10154200/calibration/obs_hourly_discharge.csv
    ```
 
 ## Running the Calibration Process
@@ -92,7 +91,7 @@ The workshop uses data for **USGS gauge 10154200 (Provo River)**. This dataset h
 For a quick test to understand the workflow:
 
 ```bash
-uvx ngiab-cal . -g 10154200 --run -i 4
+uvx ngiab-cal provo-10154200 -g 10154200 --run -i 4
 ```
 
 This runs a 4-iteration calibration (takes ~12 minutes with 16 cores).
@@ -102,7 +101,7 @@ This runs a 4-iteration calibration (takes ~12 minutes with 16 cores).
 For a more thorough calibration:
 
 ```bash
-uvx ngiab-cal . -g 10154200 --run -i 100
+uvx ngiab-cal provo-10154200 -g 10154200 --run -i 100
 ```
 
 This runs 100 iterations (varies with system resources but iteration time is consistent enough to estimate the total time required).
@@ -113,10 +112,10 @@ You can customize the calibration with additional parameters:
 
 ```bash
 # Specify warmup period (days) and calibration/validation split
-uvx ngiab-cal . -g 10154200 --run -i 50 -w 365 --calibration_ratio 0.7
+uvx ngiab-cal provo-10154200 -g 10154200 --run -i 50 -w 365 --calibration_ratio 0.7
 
 # Force recreation of calibration config
-uvx ngiab-cal . -g 10154200 -f --run -i 50
+uvx ngiab-cal provo-10154200 -g 10154200 -f --run -i 50
 ```
 
 **Parameter explanations:**
