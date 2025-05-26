@@ -125,8 +125,19 @@ uvx ngiab-cal provo-10154200 -g 10154200 -f --run -i 50
 - `-f, --force`: Overwrite existing calibration configuration
 
 ## Monitoring Calibration Progress
+A window will show you the progress of the calibration process while it is running.
+```bash
+╭──────────────────────────────────── ngen simulation live output ─────────────────────────────────────╮
+│ NGen top-level timings:                                                                              │
+│         NGen::init: 2.54646                                                                          │
+│         NGen::simulation: 46.7027                                                                    │
+│         NGen::routing: 28.1302                                                                       │
+╰───── tail -n 4 /ngen/ngen/data/calibration/Output/Validation_Run/ngen_wgnt7rg5_worker/ngen.log ──────╯
+```
 
-### Real-time Monitoring
+If you run the task in the background, you can monitor its progress using the following commands:
+
+### Background Monitoring
 
 While calibration is running, monitor progress:
 
