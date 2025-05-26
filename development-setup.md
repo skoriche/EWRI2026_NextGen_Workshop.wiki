@@ -2,6 +2,12 @@
 
 This section is for users who want to modify the code of the calibration tools or NextGen components.
 
+Clone the repository and navigate to the directory:
+```bash
+git clone https://github.com/skoriche/NGIAB-Calibration-DevCon25.git
+cd NGIAB-Calibration-DevCon25
+```
+
 To install and build everything, run the following:
 ```bash
 dev_install.sh
@@ -83,7 +89,7 @@ git submodules update
 # install the local code
 uv pip install -e tools/NGIAB_data_preprocess
 uv pip install -e tools/ngiab-cal
-```    
+```
 
 ### (Optional) Building NextGen in a Box
 ```bash
@@ -94,7 +100,7 @@ sed -i 's/awiciroh\/ciroh-ngen-image/my_ngiab/' tools/ngen-cal/Dockerfile
 sed -i 's/awiciroh\/ciroh-ngen-image:latest /my_ngiab /g' tools/NGIAB_data_preprocess/modules/ngiab_data_cli/__main__.py
 ```
 
-### Build ngen-cal Image 
+### Build ngen-cal Image
 ```bash
 docker build -t ngiab_cal tools/ngen-cal/
 # patch ngiab-cal --run to use your image

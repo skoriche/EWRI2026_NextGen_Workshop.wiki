@@ -1,4 +1,4 @@
-# What is NextGen?
+# What is [NextGen](https://github.com/CIROH-UA/ngen)?
 
 The Next Generation Water Resources Modeling Framework (NextGen) is a model-agnostic, standards-based, model interoperability software tool. It allows for the explicit coupling of models by enabling the sequential sharing of computed states and/or fluxes between different domain science models or modules.
 
