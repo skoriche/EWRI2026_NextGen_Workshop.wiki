@@ -1,7 +1,7 @@
 # NGIAB Calibration Workshop
 
 ### Quick Start
-* [🚀 Quickstart Guide](Quickstart-Guide)
+* [🚀 Quickstart Guide](Quickstart_Guide)
 
 ### Overview
 * [Home](Home)
