@@ -4,91 +4,13 @@ Get up and running with the NGIAB calibration workshop in minutes. This guide pr
 
 ## Prerequisites
 
-You'll need [Docker](https://docs.docker.com/engine/install/) and [UV](https://docs.astral.sh/uv/getting-started/installation/) installed. Expand the section below for your operating system if you need installation help.
+**This workshop requires Docker and UV.**
 
-<details>
-<summary><strong>🐧 Linux Installation</strong></summary>
-
-### Install Docker
-```bash
-# Ubuntu/Debian
-curl -fsSL https://get.docker.com -o get-docker.sh
-sudo sh get-docker.sh
-sudo usermod -aG docker $USER
-# Log out and back in, or restart your session
-```
-
-### Install UV
-```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
-# Restart your terminal or run:
-source $HOME/.cargo/env
-```
-
-### Verify Installation
-```bash
-docker --version
-uv --version
-```
-</details>
-
-<details>
-<summary><strong>🍎 macOS Installation</strong></summary>
-
-### Install Docker
-1. Download [Docker Desktop for Mac](https://docs.docker.com/desktop/install/mac-install/)
-2. Install and start Docker Desktop
-
-### Install UV
-```bash
-# Using Homebrew (recommended)
-brew install uv
-
-# Or using curl
-curl -LsSf https://astral.sh/uv/install.sh | sh
-```
-
-### Verify Installation
-```bash
-docker --version
-uv --version
-```
-</details>
-
-<details>
-<summary><strong>🪟 Windows (WSL2) Installation</strong></summary>
-
-### Enable WSL2
-1. Open PowerShell as Administrator and run:
-```powershell
-wsl --install
-```
-2. Restart your computer
-3. Set up your Linux distribution (Ubuntu recommended)
-
-### Install Docker Desktop
-1. Download [Docker Desktop for Windows](https://docs.docker.com/desktop/install/windows-install/)
-2. Install with WSL2 backend enabled
-3. In Docker Desktop settings, ensure "Use the WSL 2 based engine" is checked
-
-### Install UV (in WSL2 terminal)
-```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
-# Restart your terminal or run:
-source $HOME/.cargo/env
-```
-
-### Verify Installation (in WSL2)
-```bash
-docker --version
-uv --version
-```
-</details>
+> 📋 **Need installation help?** See the [Pre-Workshop Checklist](Pre-Workshop-Checklist) for detailed setup instructions.
 
 ## Quick Start Steps
 
-### 0. Connect to JetStream (ssh-ing)
-To connect to your instance, use the following command in your Unix terminal:
+### 0. Connect to JetStream (Workshop Participants)
 ```bash
 ssh -L 5906:localhost:5906 exouser@IP-ADDRESS #000.000.000.000   
 ```
@@ -169,26 +91,9 @@ The calibration process generates several types of output:
 - **Run Validation**: The calibration automatically creates validation configurations
 - **Apply Results**: Use the calibrated parameters in `provo-10154200/config/calibrated_params.json` for future runs
 
-## Troubleshooting
-
-**Docker Permission Issues (Linux):**
-```bash
-sudo usermod -aG docker $USER
-# Log out and back in
-```
-
-**UV Command Not Found:**
-```bash
-# Restart terminal or run:
-source $HOME/.cargo/env
-```
-
-**Calibration Fails:**
-- Check Docker is running: `docker ps`
-- Verify data structure: `ls -la config/ forcings/`
-- Check logs: `tail calibration/Output/Calibration_Run/ngen_*/ngen.log`
-
 ---
+
+**Having issues?** Check the [Troubleshooting Guide](Troubleshooting) for solutions to common problems.
 
 For detailed explanations and advanced configurations, see the [Step-by-Step Instructions](Step-by-Step-Instructions).
 

@@ -2,20 +2,28 @@
 
 This section is for users who want to modify the code of the calibration tools or NextGen components.
 
+## Prerequisites
+
+**This setup requires Docker and UV.**
+
+> 📋 **For installation instructions**: [Pre-Workshop Checklist](Pre-Workshop-Checklist)
+
+## Getting Started
+
 Clone the repository and navigate to the directory:
 ```bash
 git clone https://github.com/skoriche/NGIAB-Calibration-DevCon25.git
 cd NGIAB-Calibration-DevCon25
 ```
 
-To install and build everything, run the following:
+To install and build everything, run:
 ```bash
-dev_install.sh
+./dev_install.sh
 ```
 
 ## How the Tools Interact
 
-Before building these tools from source, it's important to know how they interact to *avoid running the incorrect versions of the tools*.
+Before building these tools from source, it's important to understand how they interact to *avoid running the incorrect versions of the tools*.
 
 All of the commands used in the workshop use `uvx` which will download and run the version of the python package published to PyPI. To run the local version, replace it with `uv run` e.g. `uv run ngiab-cal`
 
@@ -84,7 +92,7 @@ Each of these four tools is published publicly and they're designed to interact 
 ```bash
 # download the code locally
 git submodule init
-git submodules update
+git submodule update
 
 # install the local code
 uv pip install -e tools/NGIAB_data_preprocess
@@ -106,5 +114,15 @@ docker build -t ngiab_cal tools/ngen-cal/
 # patch ngiab-cal --run to use your image
 sed -i 's/DOCKER.*/DOCKER_IMAGE_NAME = "ngiab_cal"/g' tools/ngiab-cal/src/ngiab_cal/__main__.py
 ```
+
+## Troubleshooting Development Issues
+
+> 🔧 **Having issues?** Check the [Troubleshooting Guide](Troubleshooting) for common problems and solutions.
+
+### Common Development Issues
+
+- **Submodule errors**: Run `git submodule update --init --recursive`
+- **Docker build fails**: Check Docker daemon is running and has sufficient resources
+- **Python package conflicts**: Use a virtual environment or UV's built-in isolation
 
 [Back to Home](Home)

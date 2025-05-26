@@ -4,32 +4,34 @@ This section provides detailed guidance through the calibration workshop using t
 
 > 💡 **New to the workshop?** Check out our [Quickstart Guide](Quickstart-Guide) for a faster path to get up and running!
 
+## Prerequisites
+
+**This workshop requires Docker and UV.** 
+
+> 📋 **For installation and setup details**: [Pre-Workshop Checklist](Pre-Workshop-Checklist)
+
 ## Setting Up Your Environment
 
-### Prerequisites Installation
+### Getting the Workshop Data
 
-1. **Install Docker and UV** - Ensure you have [Docker](https://docs.docker.com/engine/install/) and [UV](https://docs.astral.sh/uv/getting-started/installation/) installed on your system.
+**Option A: Jetstream Virtual Machines (Workshop Participants)**
+```bash
+# Navigate to the pre-installed data directory
+cd /home/exouser/workshop/calibration/
+```
 
-2. **Get the Workshop Data** - There are two ways to access the workshop data:
+**Option B: Download Data (Local/Other Systems)**
+```bash
+# Download and extract the workshop data
+wget https://communityhydrofabric.s3.us-east-1.amazonaws.com/example_data/provo-10154200.tar.gz
+tar -xzf provo-10154200.tar.gz
+```
 
-   **Option A: Jetstream Virtual Machines (Workshop Participants)**
-   ```bash
-   # Navigate to the pre-installed data directory
-   cd /home/exouser/workshop/calibration/
-   ```
-
-   **Option B: Download Data (Local/Other Systems)**
-   ```bash
-   # Download and extract the workshop data
-   wget https://communityhydrofabric.s3.us-east-1.amazonaws.com/example_data/provo-10154200.tar.gz
-   tar -xzf provo-10154200.tar.gz
-   ```
-
-3. **Verify Data Structure** - Ensure you have the necessary files:
-   ```bash
-   ls -la provo-10154200
-   # You should see: config/, forcings/, metadata/, outputs/
-   ```
+### Verify Data Structure
+```bash
+ls -la provo-10154200
+# You should see: config/, forcings/, metadata/, outputs/
+```
 
 ## Understanding the Dataset
 
@@ -125,7 +127,8 @@ uvx ngiab-cal provo-10154200 -g 10154200 -f --run -i 50
 - `-f, --force`: Overwrite existing calibration configuration
 
 ## Monitoring Calibration Progress
-A window will show you the progress of the calibration process while it is running.
+
+A window will show you the progress of the calibration process while it is running:
 ```bash
 ╭──────────────────────────────────── ngen simulation live output ─────────────────────────────────────╮
 │ NGen top-level timings:                                                                              │
@@ -135,11 +138,9 @@ A window will show you the progress of the calibration process while it is runni
 ╰───── tail -n 4 /ngen/ngen/data/calibration/Output/Validation_Run/ngen_wgnt7rg5_worker/ngen.log ──────╯
 ```
 
-If you run the task in the background, you can monitor its progress using the following commands:
-
 ### Background Monitoring
 
-While calibration is running, monitor progress:
+If you run the task in the background, monitor progress:
 
 ```bash
 # Watch the main calibration log
@@ -233,20 +234,12 @@ After calibration, you can run validation using the calibrated parameters:
 
 ### Common Issues and Solutions
 
-**Poor convergence:**
-- Increase iterations (`-i 200`)
-- Check parameter bounds in `ngen_cal_conf.yaml`
-- Verify observation data quality
+> 🔧 **Having problems?** See our [Troubleshooting Guide](Troubleshooting) for detailed solutions.
 
-**High computational time:**
-- Start with fewer iterations for testing
-- Use smaller calibration periods
-- Check system resources (Docker memory/CPU limits)
-
-**Calibration fails to start:**
-- Verify Docker is running: `docker ps`
-- Check data structure: `ls config/ forcings/`
-- Review error logs: `tail calibration/Output/Calibration_Run/ngen_*/ngen.log`
+**Quick tips:**
+- **Poor convergence**: Increase iterations or check parameter bounds
+- **High computation time**: Start with fewer iterations for testing
+- **Calibration fails**: Check Docker status and data structure
 
 ## Next Steps
 

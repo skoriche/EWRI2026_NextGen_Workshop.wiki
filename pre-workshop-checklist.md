@@ -1,5 +1,7 @@
 # Pre-Workshop Checklist
 
+This page contains all prerequisites and setup requirements for the NGIAB Calibration workshop.
+
 ## Knowledge and Experience
 
 It is recommended that participants have:
@@ -10,31 +12,160 @@ It is recommended that participants have:
 * Comfort working with a command line/terminal interface
 * Prior exposure to the NextGeneration Water Resource Modeling Framework (NextGen Framework) OR completion of/familiarity with the NGIAB 101 workshop content (see [NGIAB 101 Workshop Materials](https://github.com/CIROH-UA/training-NGIAB-101.git))
 
-## Hardware and Software
+## Required Software
 
-Participants will be provided with access to a Virtual Machine (VM) on NSF Jetstream, which will have all necessary software and packages pre-installed. You should verify your ability to access this VM before the workshop begins. Detailed instructions for accessing the VM will be emailed to registered attendees before the conference.
+### Minimum Requirements
 
-The minimum requirements are:
-* [Docker](https://docs.docker.com/engine/install/)
-* [Astral-UV (UV)](https://docs.astral.sh/uv/getting-started/installation/)
+All participants need:
+* **[Docker](https://docs.docker.com/engine/install/)** - For running containerized environments
+* **[UV](https://docs.astral.sh/uv/getting-started/installation/)** - Python package and project manager
 
-For those who prefer or need to use their local machine, please ensure you have the following installed:
+### Installation Instructions
 
-* A modern laptop with an up-to-date web browser
+<details>
+<summary><strong>🐧 Linux Installation</strong></summary>
+
+#### Install Docker
+```bash
+# Ubuntu/Debian
+curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
+sudo usermod -aG docker $USER
+# Log out and back in, or restart your session
+```
+
+#### Install UV
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+#To add $HOME/.local/bin to your PATH, either restart your shell or run:
+    source $HOME/.local/bin/env (sh, bash, zsh)
+    #source $HOME/.local/bin/env.fish (fish)
+```
+
+#### Verify Installation
+```bash
+docker --version
+uv --version
+```
+</details>
+
+<details>
+<summary><strong>🍎 macOS Installation</strong></summary>
+
+#### Install Docker
+1. Download [Docker Desktop for Mac](https://docs.docker.com/desktop/install/mac-install/)
+2. Install and start Docker Desktop
+
+#### Install UV
+```bash
+# Using Homebrew (recommended)
+brew install uv
+
+# Or using curl
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+#### Verify Installation
+```bash
+docker --version
+uv --version
+```
+</details>
+
+<details>
+<summary><strong>🪟 Windows (WSL2) Installation</strong></summary>
+
+#### Enable WSL2
+1. Open PowerShell as Administrator and run:
+```powershell
+wsl --install
+```
+2. Restart your computer
+3. Set up your Linux distribution (Ubuntu recommended)
+
+#### Install Docker Desktop
+1. Download [Docker Desktop for Windows](https://docs.docker.com/desktop/install/windows-install/)
+2. Install with WSL2 backend enabled
+3. In Docker Desktop settings, ensure "Use the WSL 2 based engine" is checked
+
+#### Install UV (in WSL2 terminal)
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+#To add $HOME/.local/bin to your PATH, either restart your shell or run:
+    source $HOME/.local/bin/env (sh, bash, zsh)
+    #source $HOME/.local/bin/env.fish (fish)
+```
+
+#### Verify Installation (in WSL2)
+```bash
+docker --version
+uv --version
+```
+</details>
+
+### Additional Software (Optional)
+
+For those who prefer to use their local machine or want a complete development environment:
+
 * **Git**: For cloning repositories
-* **Docker Desktop**: Essential for running the containerized environments
-* **UV**: An extremely fast Python package and project manager, can be used instead of pip and venv
-* **Python (not needed if using UV)**: (e.g., Python 3.11 or newer). While the workshop primarily uses Docker, a local Python installation can be useful for script interaction or development
-* **Windows Subsystem for Linux (WSL2)**: Required if you are using a Windows machine to ensure full Docker compatibility
-* **Integrated Development Environment (IDE) or Code Editor**: Your preferred editor (e.g., VSCode, PyCharm, Sublime Text, Vim)
+* **Python 3.11+**: While not required (UV handles Python), useful for local development
+* **IDE or Code Editor**: Your preferred editor (e.g., VSCode, PyCharm, Sublime Text, Vim)
 
-# Optional
-- Download workshop data: `https://communityhydrofabric.s3.us-east-1.amazonaws.com/example_data/provo-10154200.tar.gz` [Click Here to Download](https://communityhydrofabric.s3.us-east-1.amazonaws.com/example_data/provo-10154200.tar.gz)
-- Download Docker Image: `docker pull awiciroh/ngiab-cal`
+## Workshop Access
 
+### Jetstream Virtual Machines
 
-## Accounts
+Workshop participants will be provided with access to a Virtual Machine (VM) on NSF Jetstream, which will have all necessary software and packages pre-installed.
 
-* A **GitHub** account: For accessing repositories and potentially for collaborative tasks
+**Important**: Detailed instructions for accessing the VM will be emailed to registered attendees before the conference.
+
+To connect to your Jetstream instance:
+```bash
+ssh -L 5906:localhost:5906 exouser@IP-ADDRESS #000.000.000.000
+```
+
+### Local Setup Option
+
+If you prefer to use your local machine:
+
+1. **Download workshop data**:
+   ```bash
+   wget https://communityhydrofabric.s3.us-east-1.amazonaws.com/example_data/provo-10154200.tar.gz
+   tar -xzf provo-10154200.tar.gz
+   ```
+   or [click here to download](https://communityhydrofabric.s3.us-east-1.amazonaws.com/example_data/provo-10154200.tar.gz)
+
+2. **Pre-download Docker image** (optional, speeds up first run):
+   ```bash
+   docker pull awiciroh/ngiab-cal
+   ```
+
+## Optional Accounts
+
+* **GitHub account**: For accessing repositories and potential collaborative tasks
+
+## Verification Steps
+
+Before the workshop, please verify your setup:
+
+1. **Check Docker is running**:
+   ```bash
+   docker run hello-world
+   ```
+
+2. **Check UV is installed**:
+   ```bash
+   uvx --version
+   ```
+
+3. **Test the tools** (optional):
+   ```bash
+   # This will download and run a quick test
+   uvx ngiab-cal --help
+   ```
+
+## Troubleshooting
+
+Having issues with setup? Check our [Troubleshooting Guide](Troubleshooting) or [contact us](Contact-and-Acknowledgment) for help.
 
 [Back to Home](Home)

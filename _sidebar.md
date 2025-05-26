@@ -23,4 +23,5 @@
 * [Development Setup](Development-Setup)
 
 ### Support
+* [Troubleshooting](Troubleshooting)
 * [Contact and Acknowledgment](Contact-and-Acknowledgment)

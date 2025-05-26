@@ -1,6 +1,6 @@
 # CIROH DevCon 2025 Workshop: Hydrological Model Calibration in the NGIAB Ecosystem
 
-Welcome to the GitHub Wiki for the CIROH DevCon 2025 workshop: **"How do I calibrate, regionalize and share the calibrated parameters in a NextGen Framework ecosystems"**.
+Welcome to the GitHub Wiki for the CIROH DevCon 2025 workshop
 
 ## Workshop Details
 
@@ -25,7 +25,7 @@ By the end of this workshop, participants will:
 - ✅ **Learn parameter sharing** - Explore tools and methods for effectively managing calibrated parameters in collaborative environments
 - ✅ **Engage with experts** - Discuss challenges and best practices with peers and instructors
 
-![End-to-end visual representation of the NextGen In A Box (NGIAB) ecosystem's hydrological simulation workflow, detailing phases for data preparation, model simulation, parameter calibration, and output analysis steps.](https://raw.githubusercontent.com/skoriche/NGIAB-Calibration-DevCon25/main/Information/figures/Workflow-Figure.png)
+![End-to-end visual representation of the NextGen In A Box (NGIAB) ecosystem's hydrological simulation workflow, detailing phases for data preparation, model simulation, parameter calibration, and output analysis steps.](../../blob/main/Information/figures/Workflow-Figure.png)
 
 _Figure 1: End-to-end visual representation of the NextGen In A Box (NGIAB) ecosystem's hydrological simulation workflow, detailing phases for data preparation, model simulation, parameter calibration, and output analysis steps._
 
@@ -49,8 +49,14 @@ _Figure 1: End-to-end visual representation of the NextGen In A Box (NGIAB) ecos
 * [Directory Structure](Directory-Structure) - Understanding file organization
 
 ### Support
-* [Contact](Contact) - Get help and support
-* [Acknowledgment](Acknowledgment) - Credits and funding
+* [Troubleshooting](Troubleshooting) - Common issues and solutions
+* [Contact and Acknowledgment](Contact-and-Acknowledgment) - Get help and support
+
+## Prerequisites
+
+**This workshop requires Docker and UV.**
+
+> 📋 **Complete setup instructions**: [Pre-Workshop Checklist](Pre-Workshop-Checklist)
 
 ---
 

@@ -39,8 +39,8 @@ sequenceDiagram
 
 **Data Sources**:
 - **Hydrofabric**:
-  -[Community HF (based on lynker-spatial v2.2)](https://communityhydrofabric.s3.us-east-1.amazonaws.com/hydrofabrics/community/conus_nextgen.tar.gz) [more information](https://github.com/CIROH-UA/community_hf_patcher)
-  -[lynker-spatial v2.2 CONUS Hydrofabric](https://lynker-spatial.s3-us-west-2.amazonaws.com/hydrofabric/v2.2/conus/conus_nextgen.gpkg)
+  - [Community HF (based on lynker-spatial v2.2)](https://communityhydrofabric.s3.us-east-1.amazonaws.com/hydrofabrics/community/conus_nextgen.tar.gz) [more information](https://github.com/CIROH-UA/community_hf_patcher)
+  - [lynker-spatial v2.2 CONUS Hydrofabric](https://lynker-spatial.s3-us-west-2.amazonaws.com/hydrofabric/v2.2/conus/conus_nextgen.gpkg)
 - **Forcing Data**:
   - [NWM Retrospective v3](https://noaa-nwm-retrospective-3-0-pds.s3.amazonaws.com/index.html#CONUS/zarr/forcing/)
   - [AORC 1km gridded data](https://noaa-nws-aorc-v1-1-1km.s3.amazonaws.com/index.html)
@@ -98,8 +98,9 @@ uvx ngiab-cal /path/to/data -g 10154200 --run -i 100
 
 **Docker Hub**: `awiciroh/ngiab-cal:devcon25`
 
-**Usage**: - Automatically launched by `ngiab-cal` when running calibrations.
- - Manual usage via docker run command
+**Usage**: 
+- Automatically launched by `ngiab-cal` when running calibrations
+- Manual usage via docker run command
 
 ## How They Work Together
 
@@ -113,11 +114,11 @@ The tools follow a logical sequence:
 
 ## Installation Requirements
 
-**Minimal Setup** (for workshop use):
-- [Docker](https://docs.docker.com/engine/install/)
-- [UV](https://docs.astral.sh/uv/getting-started/installation/)
+**This workshop requires Docker and UV.**
 
-**That's it!** The Python packages are automatically downloaded and run using `uvx`, and Docker images are automatically pulled when needed.
+> 📋 **For detailed setup instructions**: [Pre-Workshop Checklist](Pre-Workshop-Checklist)
+
+The Python packages are automatically downloaded and run using `uvx`, and Docker images are automatically pulled when needed.
 
 ## Advanced Usage
 
@@ -162,24 +163,9 @@ flowchart TD
     style F fill:#f0f0f0,stroke:#333,stroke-width:2px
 ```
 
-## Troubleshooting
-
-**Common Issues**:
-
-- **Docker permission errors**: [Add your user to the docker group and restart your terminal](https://docs.docker.com/engine/install/linux-postinstall/)
-- **UV command not found**: Restart terminal after installation
-- **Slow downloads**: Docker images are large (~1-2GB each)
-- **Memory issues**: Ensure Docker has sufficient memory allocated (4GB+)
-- **File permission issues**: Ngiab runs as root and ngiab-cal runs as user 1000:1000 by default
-  - To fix a folder's permissions, run `chown -R $USER:$USER /path/to/data`
-  - To stop it happening in the first place, add `--user $(id -u):$(id -g)` to your docker run command
-
-**Getting Help**:
-- Check [Step-by-Step Instructions](Step-by-Step-Instructions) for detailed guidance
-- Review error logs in calibration output directories
-- See [Contact](Contact) for support options
-
 ---
+
+**Having issues?** Check the [Troubleshooting Guide](Troubleshooting) for solutions.
 
 **Ready to use these tools?** Head to the [Quickstart Guide](Quickstart-Guide) to start your first calibration!
 

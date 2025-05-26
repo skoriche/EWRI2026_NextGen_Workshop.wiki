@@ -2,6 +2,12 @@
 
 To execute NextGen-based hydrological model simulations and proceed to calibration, a general workflow involves several key stages. These stages are handled by specialized tools within the NGIAB ecosystem:
 
+## Prerequisites
+
+**This workflow requires Docker and UV.**
+
+> 📋 **For setup instructions**: [Pre-Workshop Checklist](Pre-Workshop-Checklist)
+
 ## 1. Prepare Data and Create Initial Configurations with `NGIAB_data_preprocess`
 
 ### A. Prepare Hydrofabric Data [GPKG]
@@ -79,5 +85,9 @@ uvx ngiab-cal /path/to/ngiab/data/folder -g USGS_GAGE_ID -f -i 150
 After running the data preprocessing steps and subsequently setting up and executing a calibration run, you'll have a directory structure that organizes input configurations, intermediate files, and calibration outputs.
 
 [View detailed directory structure example](Directory-Structure)
+
+## Troubleshooting
+
+> 🔧 **Having issues?** Check the [Troubleshooting Guide](Troubleshooting) for solutions to common problems.
 
 [Back to Home](Home)
