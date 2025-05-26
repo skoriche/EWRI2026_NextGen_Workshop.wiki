@@ -91,7 +91,7 @@ uv --version
 
 **On Jetstream Virtual Machines:**
 ```bash
-cd /home/exouser/workshop/calibration/provo-10154200
+cd /home/exouser/workshop/calibration/
 ```
 
 **On Other Systems:**
@@ -99,13 +99,13 @@ cd /home/exouser/workshop/calibration/provo-10154200
 # Download and extract the data
 wget https://communityhydrofabric.s3.us-east-1.amazonaws.com/example_data/provo-10154200.tar.gz
 tar -xzf provo-10154200.tar.gz
-cd provo-10154200
 ```
 
 ### 2. Create Calibration Configuration
 
 ```bash
-uvx ngiab-cal . -g 10154200
+# -g selects the gage in the hydrofabric, -i sets the number of iterations
+uvx ngiab-cal provo-10154200 -g 10154200 -i 4
 ```
 
 This command creates a `calibration` directory with all necessary configuration files for USGS gauge 10154200 (Provo River).
@@ -113,11 +113,11 @@ This command creates a `calibration` directory with all necessary configuration 
 ### 3. Run the Calibration
 
 ```bash
-# Quick calibration with 20 iterations (good for testing)
-uvx ngiab-cal . -g 10154200 --run -i 20
+# Quick calibration with 4 iterations (good for testing)
+uvx ngiab-cal provo-10154200 -g 10154200 --run -i 4
 
 # Full calibration with 100 iterations (recommended)
-uvx ngiab-cal . -g 10154200 --run -i 100
+uvx ngiab-cal provo-10154200 -g 10154200 --run -i 100
 ```
 
 ### 4. Monitor Progress
