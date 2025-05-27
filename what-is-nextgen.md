@@ -17,4 +17,9 @@ NextGen is designed to be flexible and can be built and run on various platforms
 * High-Performance Computing (HPC) clusters.
 * Personal computers (macOS, Windows via WSL2, Linux) using containerization tools like Docker [Singularity on HPC].
 
+## NextGen GitHub Repositories
+
+* [CIROH-UA/ngen](https://github.com/CIROH-UA/ngen)
+* [OWP/ngen](https://github.com/NOAA-OWP/ngen) 
+
 [Back to Home](Home)
