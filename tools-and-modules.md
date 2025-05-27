@@ -1,6 +1,6 @@
 # Tools and Modules
 
-This workshop leverages containerized environments and Python CLI tools to ensure consistency and ease of use. The NGIAB ecosystem uses four main tools working together to execute the complete calibration workflow.
+This workshop leverages containerized environments and Python CLI tools to ensure consistency and ease of use. There are four tools [two containerized based and two python CLI based] used in combination to carry out the calibration workflow in the NGIAB ecosystem.
 
 > 💡 **Just want to get started?** The [Quickstart Guide](Quickstart-Guide) shows you how to use these tools without needing to install them!
 
@@ -27,7 +27,7 @@ sequenceDiagram
 
 ```
 
-## 1. NGIAB-Data-Preprocess (Python CLI)
+## 1. [NGIAB-Data-Preprocess (Python CLI)](https://github.com/skoriche/NGIAB-Calibration-DevCon25/tree/main/tools)
 
 **What it does**: Prepares all the data needed to run a NextGen simulation by creating a complete "run package."
 
@@ -50,9 +50,9 @@ sequenceDiagram
 uvx ngiab-prep -i gage-10154200 --start 2022-01-01 --end 2022-02-28 -sfr --source aorc -o my_data_package
 ```
 
-## 2. NGIAB-Cal (Python CLI)
+## 2. [NGIAB-Cal (Python CLI)](https://github.com/skoriche/NGIAB-Calibration-DevCon25/tree/main/tools)
 
-**What it does**: Automates the setup and execution of model calibration using the [NGIAB folder structure](https://docs.ciroh.org/training-NGIAB-101/data-preparation.html#nextgen-run-directory-structure-ngen-run).
+**What it does**: Automates the setup and execution of model calibration using the [NGIAB folder structure](https://docs.ciroh.org/training-NGIAB-101/data-preparation.html#nextgen-run-directory-structure-ngen-run) with all necessary configuration files to run a modified version of [ngen-cal](https://github.com/CIROH-UA/ngen-cal/tree/ngiab_cal).
 
 **Key Features**:
 - Creates calibration configurations automatically
@@ -72,7 +72,7 @@ uvx ngiab-cal /path/to/data -g 10154200
 uvx ngiab-cal /path/to/data -g 10154200 --run -i 100
 ```
 
-## 3. NGIAB Docker Image
+## 3. [NGIAB Docker Image](https://github.com/skoriche/NGIAB-Calibration-DevCon25/tree/main/tools)
 
 **What it does**: Provides a containerized NextGen framework environment with all dependencies pre-installed.
 
@@ -86,7 +86,7 @@ uvx ngiab-cal /path/to/data -g 10154200 --run -i 100
 
 **Usage**: Automatically used by the Python CLI tools when you use the `--run` flag.
 
-## 4. NGEN-Cal Docker Image
+## 4. [NGEN-Cal Docker Image](https://github.com/skoriche/NGIAB-Calibration-DevCon25/tree/main/tools)
 
 **What it does**: Specialized container for running the calibration algorithms and analysis.
 
