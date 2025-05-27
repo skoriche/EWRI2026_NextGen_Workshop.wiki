@@ -16,6 +16,9 @@ This section provides detailed guidance through the calibration workshop using t
 
 **Option A: Jetstream Virtual Machines (Workshop Participants)**
 ```bash
+#Connect to JetStream (Workshop Participants)
+ssh -L 5906:localhost:5906 exouser@IP-ADDRESS #000.000.000.000   
+
 # Navigate to the pre-installed data directory
 cd /home/exouser/workshop/calibration/
 ```
