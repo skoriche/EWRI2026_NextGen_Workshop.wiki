@@ -230,7 +230,7 @@ After calibration, you can run validation using the calibrated parameters:
 
 ### Good Calibration Indicators
 
-- **Objective function improvement**: Should decrease over iterations
+- **Objective function improvement**: Should maximize [minimize] over iterations, depending on the chosen optimization. 
 - **Parameter convergence**: Parameters should stabilize toward the end
 - **Visual fit**: Hydrograph should match observed data reasonably well
 - **Performance metrics**: NSE > 0.5, lower RMSE values
@@ -242,7 +242,7 @@ After calibration, you can run validation using the calibrated parameters:
 **Quick tips:**
 - **Poor convergence**: Increase iterations or check parameter bounds
 - **High computation time**: Start with fewer iterations for testing
-- **Calibration fails**: Check Docker status and data structure
+- **Calibration fails**: Check Docker status, data structure, missing values, ...
 
 ## Next Steps
 
