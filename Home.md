@@ -4,10 +4,10 @@ Welcome to the GitHub Wiki for the CIROH DevCon 2025 workshop
 
 ## Workshop Details
 
-* **Date**: Thursday, May 29, 2025
-* **Time**: 1:30 PM – 3:00 PM (US Eastern Time)
-* **Location**: UVM Dudley H. Davis Center – Level 4, 590 Main Street, Burlington, VT 05405
-* **Organized by**: [Cooperative Institute for Research to Operations in Hydrology - CIROH](https://ciroh.ua.edu/devconference/)
+* **📅 Date**: Thursday, May 29, 2025
+* **⏰ Time**: 1:30 PM – 3:00 PM (US Eastern Time)
+* **📍 Location**: UVM Dudley H. Davis Center – Level 4, 590 Main Street, Burlington, VT 05405
+* **🏛️ Organized by**: [Cooperative Institute for Research to Operations in Hydrology - CIROH](https://ciroh.ua.edu/devconference/)
 
 > 🚀 **Ready to start?** Jump to our [**Quickstart Guide**](Quickstart-Guide) to begin calibrating in minutes!
 
@@ -17,17 +17,16 @@ This workshop offers a comprehensive guide to hydrological model calibration, re
 
 ### Learning Objectives
 
-By the end of this workshop, participants will:
+By the end of this workshop, participants will learn:
 
-- ✅ **Understand calibration fundamentals** - Learn the theoretical underpinnings of model calibration and its role in improving hydrological model accuracy
-- ✅ **Master regionalization techniques** - Discover how to apply calibrated parameters to improve predictions in ungauged basins
-- ✅ **Gain hands-on experience** - Complete a full model calibration workflow within the NextGen/NGIAB ecosystem using open-source tools
-- ✅ **Learn parameter sharing** - Explore tools and methods for effectively managing calibrated parameters in collaborative environments
-- ✅ **Engage with experts** - Discuss challenges and best practices with peers and instructors
+- ✅ **Model calibration fundamentals** - Learn the theoretical underpinnings of model calibration and its role in improving hydrological model accuracy
+- ✅ **Hands-on NextGen Experience** - Complete a full model calibration workflow within the NextGen/NGIAB ecosystem using open-source tools
+- ✅ **Parameter sharing** - Explore tools and methods for effectively managing calibrated parameters in collaborative environments
+- ✅ **Best Practices** - Discuss challenges and best practices with peers and instructors
 
-![End-to-end visual representation of the NextGen In A Box (NGIAB) ecosystem's hydrological simulation workflow, detailing phases for data preparation, model simulation, parameter calibration, and output analysis steps.](../../blob/main/Information/figures/Workflow-Figure.png)
+![Figure 1: End-to-end visual representation of the NextGen In A Box (NGIAB) ecosystem's hydrological simulation workflow, detailing phases for data preparation, model simulation, parameter calibration, and output analysis steps. 1) Python CLI data preparation modules for NGIAB, 2a) NGIAB Docker image, 2b) NGIAB-cal Docker image + Python CLI for Calibration, and 3) TEEHR evaluation + visualizer](https://raw.githubusercontent.com/skoriche/NGIAB-Calibration-DevCon25/main/Information/figures/Workflow-Figure.png)
 
-_Figure 1: End-to-end visual representation of the NextGen In A Box (NGIAB) ecosystem's hydrological simulation workflow, detailing phases for data preparation, model simulation, parameter calibration, and output analysis steps._
+_Figure 1: End-to-end visual representation of the NextGen In A Box (NGIAB) ecosystem's hydrological simulation workflow, detailing phases for data preparation, model simulation, parameter calibration, and output analysis steps. 1) Python CLI data preparation modules for NGIAB, 2a) NGIAB Docker image, 2b) NGIAB-cal Docker image + Python CLI for Calibration, and 3) TEEHR evaluation + visualizer._
 
 ## Navigation
 
