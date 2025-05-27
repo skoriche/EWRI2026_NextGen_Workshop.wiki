@@ -1,6 +1,6 @@
 # Directory Structure
 
-After running the data preprocessing steps (using `NGIAB_data_preprocess`) and subsequently setting up and executing a calibration run (using `ngiab-cal`), you can expect a directory structure similar to the example below. This structure organizes input configurations, intermediate files, and calibration outputs.
+After running the data preprocessing steps (using [`NGIAB_data_preprocess`](https://github.com/CIROH-UA/NGIAB_data_preprocess/tree/a6dd733f637cb56ce42a43204db69e3cefa2a61a)) and subsequently setting up and executing a calibration run (using [`ngiab-cal`](https://github.com/CIROH-UA/ngiab-cal/tree/19d5ded2ae365f333b0ac6a971c2e7028c7014a4)), you can expect a directory structure similar to the example below. This structure organizes input configurations, intermediate files, and calibration outputs. The exact contents, especially within the Output subdirectories, will depend on the specific configuration and execution of the calibration process.
 
 The main calibration directory (e.g., `provo_cal_test_AORC` in this example) would contain:
 
