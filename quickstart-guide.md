@@ -15,6 +15,12 @@ Get up and running with the NGIAB calibration workshop in minutes. This guide pr
 ssh -L 5906:localhost:5906 exouser@<ip address> #000.000.000.000   
 ```
 
+- Quick caveat!
+If you do not have firefox installed, just run the following command:
+```bash
+sudo apt-get update && sudo apt-get install firefox --yes
+```
+
 ### 1. Get the Workshop Data
 
 **On Jetstream Virtual Machines:**
