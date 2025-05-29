@@ -12,7 +12,7 @@ Get up and running with the NGIAB calibration workshop in minutes. This guide pr
 
 ### 0. Connect to JetStream (Workshop Participants)
 ```bash
-ssh -L 5906:localhost:5906 exouser@IP-ADDRESS #000.000.000.000   
+ssh -L 5906:localhost:5906 exouser@<ip address> #000.000.000.000   
 ```
 
 ### 1. Get the Workshop Data
