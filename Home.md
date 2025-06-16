@@ -9,6 +9,10 @@ Welcome to the GitHub Wiki for the NWC-CUAHSI Summer Institute 2025 Workshop
 * **📍 Location**: Cyber Hall GWSC classroom, Room number 1160, 248 Kirkbride Ln, Tuscaloosa, AL 35401
 * **🏛️ Organized by**: [CUAHSI](https://www.cuahsi.org/summer-institute) and [The University of Alabama](https://ciroh.ua.edu/devconference/)
 
+## 👥 Instructors 
+
+This `GitHub [wiki] repository`, which serves as the central hub for all workshop materials, tools, detailed instructions, pre-conference and other relevant information, was prepared and is maintained by [Sifan A. Koriche](https://github.com/skoriche) and [Josh Cunningham](https://github.com/JoshCu).
+
 > 🚀 **Ready to start?** Jump to our [**Quickstart Guide**](Quickstart-Guide) to begin calibrating in minutes!
 
 ## Workshop Purpose
@@ -27,6 +31,8 @@ By the end of this workshop, participants will learn:
 ![Figure 1: End-to-end visual representation of the NextGen In A Box (NGIAB) ecosystem's hydrological simulation workflow, detailing phases for data preparation, model simulation, parameter calibration, and output analysis steps. 1) Python CLI data preparation modules for NGIAB, 2a) NGIAB Docker image, 2b) NGIAB-cal Docker image + Python CLI for Calibration, and 3) TEEHR evaluation + visualizer](https://raw.githubusercontent.com/skoriche/NGIAB-Calibration-DevCon25/main/Information/figures/Workflow-Figure.png)
 
 _Figure 1: End-to-end visual representation of the NextGen In A Box (NGIAB) ecosystem's hydrological simulation workflow, detailing phases for data preparation, model simulation, parameter calibration, and output analysis steps. 1) Python CLI data preparation modules for NGIAB, 2a) NGIAB Docker image, 2b) NGIAB-cal Docker image + Python CLI for Calibration, and 3) TEEHR evaluation + visualizer._
+
+*[graphics by Sifan A. Koriche]*
 
 ## Navigation
 
