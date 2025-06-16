@@ -1,4 +1,4 @@
-# NWC-CUAHSI Summer Institute 2025 Workshop: Hydrological Model Calibration in the NGIAB Ecosystem
+# NWC-CUAHSI Summer Institute 2025: Workshop on Hydrological Model Calibration in the NGIAB Ecosystem
 
 Welcome to the GitHub Wiki for the NWC-CUAHSI Summer Institute 2025 Workshop
 
