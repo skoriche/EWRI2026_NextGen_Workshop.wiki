@@ -1,13 +1,13 @@
-# CIROH DevCon 2025 Workshop: Hydrological Model Calibration in the NGIAB Ecosystem
+# NWC-CUAHSI Summer Institute 2025 Workshop: Hydrological Model Calibration in the NGIAB Ecosystem
 
-Welcome to the GitHub Wiki for the CIROH DevCon 2025 workshop
+Welcome to the GitHub Wiki for the NWC-CUAHSI Summer Institute 2025 Workshop
 
 ## Workshop Details
 
-* **📅 Date**: Thursday, May 29, 2025
-* **⏰ Time**: 1:30 PM – 3:00 PM (US Eastern Time)
-* **📍 Location**: UVM Dudley H. Davis Center – Level 4, 590 Main Street, Burlington, VT 05405
-* **🏛️ Organized by**: [Cooperative Institute for Research to Operations in Hydrology - CIROH](https://ciroh.ua.edu/devconference/)
+* **📅 Date**: Thursday, June 18, 2025
+* **⏰ Time**: Wednesday, June 18 | 10:45 – 12 pm CT
+* **📍 Location**: Cyber Hall GWSC classroom, Room number 1160, 248 Kirkbride Ln, Tuscaloosa, AL 35401
+* **🏛️ Organized by**: [CUAHSI](https://www.cuahsi.org/summer-institute) and [The University of Alabama](https://ciroh.ua.edu/devconference/)
 
 > 🚀 **Ready to start?** Jump to our [**Quickstart Guide**](Quickstart-Guide) to begin calibrating in minutes!
 
