@@ -12,7 +12,7 @@ Get up and running with the NGIAB calibration workshop in minutes. This guide pr
 
 ### 0. Connect to JetStream (Workshop Participants)
 ```bash
-ssh -L 5906:localhost:5906 exouser@<ip address> #000.000.000.000   
+ssh -L 5906:localhost:5906 exouser@<ip address> #000.000.000.000
 ```
 
 - Quick caveat!
@@ -23,6 +23,13 @@ sudo apt-get update && sudo apt-get install firefox --yes
 
 ### 1. Get the Workshop Data
 
+**Create your own data**
+```bash
+uvx --from ngiab_data_preprocess cli -i gage-10154200 --start 2007-10-01 --end 2013-09-30 -srf --source aorc
+# the last line of the output will give you the folder
+#2025-06-17 10:04:01,856 - INFO - Output folder: file:////mnt/cal_testing/gage-10154200
+```
+#### Backup data
 **On Jetstream Virtual Machines:**
 ```bash
 cd /home/exouser/workshop/calibration/

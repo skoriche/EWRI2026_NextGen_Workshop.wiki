@@ -128,7 +128,14 @@ ssh -L 5906:localhost:5906 exouser@IP-ADDRESS #000.000.000.000
 
 If you prefer to use your local machine:
 
-1. **Download workshop data**:
+0. **Create your own data**
+   ```bash
+   uvx --from ngiab_data_preprocess cli -i gage-10154200 --start 2007-10-01 --end 2013-09-30 -srf --source aorc
+   # the last line of the output will give you the folder
+   #2025-06-17 10:04:01,856 - INFO - Output folder: file:////mnt/cal_testing/gage-10154200
+   ```
+
+1. **(Backup) Download workshop data**:
    ```bash
    wget https://communityhydrofabric.s3.us-east-1.amazonaws.com/example_data/provo-10154200.tar.gz
    tar -xzf provo-10154200.tar.gz

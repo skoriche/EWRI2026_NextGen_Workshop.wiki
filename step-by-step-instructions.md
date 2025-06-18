@@ -6,7 +6,7 @@ This section provides detailed guidance through the calibration workshop using t
 
 ## Prerequisites
 
-**This workshop requires Docker and UV.** 
+**This workshop requires Docker and UV.**
 
 > 📋 **For installation and setup details**: [Pre-Workshop Checklist](Pre-Workshop-Checklist)
 
@@ -14,10 +14,17 @@ This section provides detailed guidance through the calibration workshop using t
 
 ### Getting the Workshop Data
 
+**Create your own data**
+```bash
+uvx --from ngiab_data_preprocess cli -i gage-10154200 --start 2007-10-01 --end 2013-09-30 -srf --source aorc
+# the last line of the output will give you the folder
+#2025-06-17 10:04:01,856 - INFO - Output folder: file:////mnt/cal_testing/gage-10154200
+```
+#### Backup data
 **Option A: Jetstream Virtual Machines (Workshop Participants)**
 ```bash
 #Connect to JetStream (Workshop Participants)
-ssh -L 5906:localhost:5906 exouser@<ip address> #000.000.000.000   
+ssh -L 5906:localhost:5906 exouser@<ip address> #000.000.000.000
 
 #Now in your VNC client go to localhost:5906
 
@@ -236,7 +243,7 @@ After calibration, you can run validation using the calibrated parameters:
 
 ### Good Calibration Indicators
 
-- **Objective function improvement**: Should maximize [minimize] over iterations, depending on the chosen optimization. 
+- **Objective function improvement**: Should maximize [minimize] over iterations, depending on the chosen optimization.
 - **Parameter convergence**: Parameters should stabilize toward the end
 - **Visual fit**: Hydrograph should match observed data reasonably well
 - **Performance metrics**: NSE > 0.5, lower RMSE values
