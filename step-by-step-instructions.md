@@ -20,23 +20,8 @@ uvx --from ngiab_data_preprocess cli -i gage-10154200 --start 2007-10-01 --end 2
 # the last line of the output will give you the folder
 #2025-06-17 10:04:01,856 - INFO - Output folder: file:////mnt/cal_testing/gage-10154200
 ```
-#### Backup data
-**Option A: Jetstream Virtual Machines (Workshop Participants)**
-```bash
-#Connect to JetStream (Workshop Participants)
-ssh -L 5906:localhost:5906 exouser@<ip address> #000.000.000.000
 
-#Now in your VNC client go to localhost:5906
-
-# Navigate to the pre-installed data directory
-cd /home/exouser/workshop/calibration/
-```
-- Quick caveat!
-If you do not have firefox installed, just run the following command:
-```bash
-sudo apt-get update && sudo apt-get install firefox --yes
-```
-**Option B: Download Data (Local/Other Systems)**
+**Backup: Download Data (Local/Other Systems)**
 ```bash
 # Download and extract the workshop data
 wget https://communityhydrofabric.s3.us-east-1.amazonaws.com/example_data/provo-10154200.tar.gz
