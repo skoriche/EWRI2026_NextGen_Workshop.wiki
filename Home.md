@@ -1,13 +1,13 @@
-# NWC-CUAHSI Summer Institute 2025: Workshop on Hydrological Model Calibration in the NGIAB Ecosystem
+# 2026 World Environmental & Water Resources Congress - EWRI Technical Workshop: Application of NOAA Next Generation Water Resource Modeling Framework for Hydrological Modeling
 
-Welcome to the GitHub Wiki for the NWC-CUAHSI Summer Institute 2025 Workshop
+Welcome to the GitHub Wiki for the 2026 EWRI Technical Workshop [NextGen]
 
 ## Workshop Details
 
-* **📅 Date**: Thursday, June 18, 2025
-* **⏰ Time**: Wednesday, June 18 | 10:45 – 12 pm CT
-* **📍 Location**: Cyber Hall GWSC classroom, Room number 1160, 248 Kirkbride Ln, Tuscaloosa, AL 35401
-* **🏛️ Organized by**: [CUAHSI](https://www.cuahsi.org/summer-institute) and [The University of Alabama](https://ciroh.ua.edu/devconference/)
+* **📅 Date**: Sunday, April 26, 2025
+* **⏰ Time**: 01:00 – 5:00 pm CT
+* **📍 Location**: Mobile Convention Center | 1 South Water Street, Mobile, AL 36602 | Room: 203 A
+* **🏛️ Organized by**: [CIROH](https://ciroh.ua.edu/), [Alabama Water Institute](https://www.cuahsi.org/summer-institute), [The University of Alabama](https://ciroh.ua.edu/devconference/)
 
 ## 👥 Instructors 
 
@@ -17,7 +17,7 @@ This `GitHub [wiki] repository`, which serves as the central hub for all worksho
 
 ## Workshop Purpose
 
-This workshop offers a comprehensive guide to hydrological model calibration, regionalization, and parameter sharing within the NextGen In A Box (NGIAB) ecosystem. Participants will gain hands-on experience calibrating models using open-source tools and pre-made data with NGIAB and NGEN-Cal Docker images.
+This comprehensive, half-day workshop provides a deep dive into the Next-Generation Water Resources Modeling Framework (NextGen), a model-agnostic and standards-based software tool that facilitates model interoperability. The workshop is split into two parts: an exploration of the broader NextGen Framework and a hands-on session on hydrological model calibration within the NextGen In a Box (NGIAB) ecosystem. This workshop is highly relevant to professionals and students interested in US operational hydrological forecasting pipelines. You'll gain practical experience using open-source tools with pre-configured datasets.
 
 ### Learning Objectives
 
