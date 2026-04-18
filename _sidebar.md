@@ -18,11 +18,8 @@
 * [spotpy (2i2c)](spotpy)
 
 
-
-
 ### Developer Resources
 * [Development Setup](Development-Setup)
 
 ### Support
 * [Troubleshooting](Troubleshooting)
-* [Contact and Acknowledgment](Contact-and-Acknowledgment)
