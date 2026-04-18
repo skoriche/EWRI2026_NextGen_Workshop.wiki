@@ -63,7 +63,7 @@ flowchart TD
     style E fill:#c9c9c9,stroke:#000,stroke-width:2px,color:#000
     style F fill:#c9c9c9,stroke:#000,stroke-width:2px,color:#000
 ```
-*[graphics by Josh A. Cunningham]*
+*[graphics by Josh Cunningham]*
 
 ## Published Versions
 
