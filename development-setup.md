@@ -12,8 +12,8 @@ This section is for users who want to modify the code of the calibration tools o
 
 Clone the repository and navigate to the directory:
 ```bash
-git clone https://github.com/skoriche/NWC-CUAHSI-NGIAB-Calibration-Summer-Institute.git
-cd NGIAB-Calibration-DevCon25
+git clone https://github.com/skoriche/EWRI2026_NextGen_Workshop.git
+cd EWRI2026_NextGen_Workshop
 ```
 
 To install and build everything, run:
