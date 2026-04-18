@@ -96,7 +96,7 @@ uvx ngiab-cal /path/to/data -g 10154200 --run -i 100
 - Analysis and plotting tools
 - Statistical evaluation functions
 
-**Docker Hub**: `awiciroh/ngiab-cal:devcon25`
+**Docker Hub**: `awiciroh/ngiab-cal:ewri`
 
 **Usage**: 
 - Automatically launched by `ngiab-cal` when running calibrations
