@@ -1,23 +1,24 @@
 # NGIAB Calibration Workshop
 
-### Quick Start
-* [🚀 Quickstart Guide](Quickstart-Guide)
-
 ### Overview
 * [Home](Home)
-* [What is NextGen?](What-is-NextGen)
-
-### Workshop Resources
-* [Workshop Materials](Workshop-Materials)
 * [Pre-Workshop Checklist](Pre-Workshop-Checklist)
-
-### Instructions
-* [Step-by-Step Instructions](Step-by-Step-Instructions)
-
-### Technical Documentation
 * [Tools and Modules](Tools-and-Modules)
-* [Workflow Process](Workflow-Process)
-* [Directory Structure](Directory-Structure)
+
+### Running NextGen
+* [data preparation](Workflow-Process)
+* [guide script](running-ngiab)
+
+### ngen-cal Instructions
+* [configuration](Workflow-Process)
+* [folder structure](Directory-Structure)
+* [ngen-cal](Step-by-Step-Instructions)
+
+### Spotpy / 2i2c instructions
+* [spotpy (2i2c)](spotpy)
+
+
+
 
 ### Developer Resources
 * [Development Setup](Development-Setup)
