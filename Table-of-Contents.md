@@ -1,5 +1,3 @@
-# NGIAB Calibration Workshop
-
 ### Overview
 
 * [Pre-Workshop Checklist](Pre-Workshop-Checklist)
