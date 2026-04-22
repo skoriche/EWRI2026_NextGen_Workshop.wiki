@@ -1,25 +1,25 @@
 # Directory Structure
 
-After running the data preprocessing steps (using [`NGIAB_data_preprocess`](https://github.com/CIROH-UA/NGIAB_data_preprocess/tree/a6dd733f637cb56ce42a43204db69e3cefa2a61a)) and subsequently setting up and executing a calibration run (using [`ngiab-cal`](https://github.com/CIROH-UA/ngiab-cal/tree/19d5ded2ae365f333b0ac6a971c2e7028c7014a4)), you can expect a directory structure similar to the example below. This structure organizes input configurations, intermediate files, and calibration outputs. The exact contents, especially within the Output subdirectories, will depend on the specific configuration and execution of the calibration process.
+After running the data preprocessing steps (using [`NGIAB_data_preprocess`](https://github.com/CIROH-UA/NGIAB_data_preprocess/tree/4d7803e372b9f411caad071339bc9a0275a7fd5d)) and subsequently setting up and executing a calibration run (using [`ngiab-cal`](https://github.com/CIROH-UA/ngiab-cal/tree/19d5ded2ae365f333b0ac6a971c2e7028c7014a4)), you can expect a directory structure similar to the example below. This structure organizes input configurations, intermediate files, and calibration outputs. The exact contents, especially within the Output subdirectories, will depend on the specific configuration and execution of the calibration process.
 
-The main calibration directory (e.g., `provo_cal_test_AORC` in this example) would contain:
+The main calibration directory (e.g., `sipsey` in this example) would contain:
 
 ```text
-provo_cal_test_AORC/                # Main calibration directory (user-named)
+sipsey/                # Main calibration directory (user-named)
 ├── calibration/
 │   ├── crosswalk.json
 │   ├── ngen_cal_conf.yaml
 │   ├── obs_hourly_discharge.csv
 │   └── Output/
 │       ├── Calibration_Run/
-│       │   ├── 10154200_Calib_Run_Complete
+│       │   ├── 02450250_Calib_Run_Complete
 │       │   ├── ngen__86zo930_worker/
-│       │   │   ├── 10154200_last_iteration.csv
-│       │   │   ├── 10154200_metrics_iteration.csv
-│       │   │   ├── 10154200_objective_log.txt
-│       │   │   ├── 10154200_output_best_iteration.csv
-│       │   │   ├── 10154200_output_last_iteration.csv
-│       │   │   ├── 10154200_params_iteration.csv
+│       │   │   ├── 02450250_last_iteration.csv
+│       │   │   ├── 02450250_metrics_iteration.csv
+│       │   │   ├── 02450250_objective_log.txt
+│       │   │   ├── 02450250_output_best_iteration.csv
+│       │   │   ├── 02450250_output_last_iteration.csv
+│       │   │   ├── 02450250_params_iteration.csv
 │       │   │   ├── ngen.log
 │       │   │   ├── Output_Calib/
 │       │   │   │   ├── cat-2863621.csv
@@ -33,18 +33,18 @@ provo_cal_test_AORC/                # Main calibration directory (user-named)
 │       │   │   │   ├── nex-2863844_output.csv
 │       │   │   │   └── nex-2863847_output.csv
 │       │   │   ├── Output_Iteration/
-│       │   │   │   └── 10154200_output_iteration_0000.csv
+│       │   │   │   └── 02450250_output_iteration_0000.csv
 │       │   │   ├── parameter_df_state_nex-2863632.parquet
 │       │   │   ├── partitions_14.json
 │       │   │   ├── Plot_Iteration/
-│       │   │   │   ├── 10154200_fdc_iteration.png
-│       │   │   │   ├── 10154200_hydrograph_iteration.png
-│       │   │   │   ├── 10154200_metric_iteration.png
-│       │   │   │   ├── 10154200_metric_objfun.png
-│       │   │   │   ├── 10154200_objfun_iteration.png
-│       │   │   │   ├── 10154200_param_iteration.png
-│       │   │   │   ├── 10154200_scatterplot_streamflow_iteration.png
-│       │   │   │   └── 10154200_streamflow_precip_iteration.png
+│       │   │   │   ├── 02450250_fdc_iteration.png
+│       │   │   │   ├── 02450250_hydrograph_iteration.png
+│       │   │   │   ├── 02450250_metric_iteration.png
+│       │   │   │   ├── 02450250_metric_objfun.png
+│       │   │   │   ├── 02450250_objfun_iteration.png
+│       │   │   │   ├── 02450250_param_iteration.png
+│       │   │   │   ├── 02450250_scatterplot_streamflow_iteration.png
+│       │   │   │   └── 02450250_streamflow_precip_iteration.png
 │       │   │   ├── realization.json
 │       │   │   └── troute_output_201001010000.nc_last
 │       │   └── ngen_wrwttj0k_worker/
@@ -70,7 +70,7 @@ provo_cal_test_AORC/                # Main calibration directory (user-named)
 │   │       ...
 │   │       ├── cat-2863848.input
 │   │       └── cat-2863849.input
-│   ├── provo_cal_test_AORC_subset.gpkg
+│   ├── sipsey_subset.gpkg
 │   ├── realization.json
 │   └── troute.yaml
 ├── forcings/
@@ -85,3 +85,5 @@ provo_cal_test_AORC/                # Main calibration directory (user-named)
 ```
 
 [Back to Workflow Process](Workflow-Process)
+
+[Back to Home](Home)

@@ -2,7 +2,6 @@
 
 This workshop leverages containerized environments and Python CLI tools to ensure consistency and ease of use. The main calibration workflow uses four tools [two containerized based and two python CLI based]. An additional **SpotPy-based script (`ewri_cal`)** is also provided as an alternative — it's the only calibration option available on the 2i2c JupyterHub and can also be used locally. See section 5 below or the dedicated [NGIAB-Spotpy page](spotpy) for details.
 
-> 💡 **Just want to get started?** The [Quickstart Guide](Quickstart-Guide) shows you how to use these tools without needing to install them!
 
 ## Overview
 
@@ -27,7 +26,7 @@ sequenceDiagram
 
 ```
 
-## 1. [NGIAB-Data-Preprocess (Python CLI)](https://github.com/skoriche/NGIAB-Calibration-DevCon25/tree/main/tools)
+## 1. [NGIAB-Data-Preprocess (Python CLI)](https://github.com/skoriche/EWRI2026_NextGen_Workshop/tree/main/tools)
 
 **What it does**: Prepares all the data needed to run a NextGen simulation by creating a complete "run package."
 
@@ -47,12 +46,12 @@ sequenceDiagram
 
 **Example Usage**:
 ```bash
-uvx ngiab-prep -i gage-10154200 --start 2022-01-01 --end 2022-02-28 -sfr --source aorc -o my_data_package
+uvx ngiab-prep -i gage-02450250 --start 2007-10-01 --end 2013-09-30 -sfr --source aorc
 ```
 
-## 2. [NGIAB-Cal (Python CLI)](https://github.com/skoriche/NGIAB-Calibration-DevCon25/tree/main/tools)
+## 2. [NGIAB-Cal (Python CLI)](https://github.com/skoriche/EWRI2026_NextGen_Workshop/tree/main/tools)
 
-**What it does**: Automates the setup and execution of model calibration using the [NGIAB folder structure](https://docs.ciroh.org/training-NGIAB-101/data-preparation.html#nextgen-run-directory-structure-ngen-run) with all necessary configuration files to run a modified version of [ngen-cal](https://github.com/CIROH-UA/ngen-cal/tree/ngiab_cal).
+**What it does**: Automates the setup and execution of model calibration using the [NGIAB folder structure](./directory-structure.md) with all necessary configuration files to run a modified version of [ngen-cal](https://github.com/CIROH-UA/ngen-cal/tree/ngiab_cal).
 
 **Key Features**:
 - Creates calibration configurations automatically
@@ -66,13 +65,13 @@ uvx ngiab-prep -i gage-10154200 --start 2022-01-01 --end 2022-02-28 -sfr --sourc
 **Example Usage**:
 ```bash
 # Set up calibration
-uvx ngiab-cal /path/to/data -g 10154200
+uvx ngiab-cal /path/to/data -g 02450250
 
 # Run calibration with 100 iterations
-uvx ngiab-cal /path/to/data -g 10154200 --run -i 100
+uvx ngiab-cal /path/to/data -g 02450250 --run -i 100
 ```
 
-## 3. [NGIAB Docker Image](https://github.com/skoriche/NGIAB-Calibration-DevCon25/tree/main/tools)
+## 3. [NGIAB Docker Image](https://github.com/skoriche/EWRI2026_NextGen_Workshop/tree/main/tools)
 
 **What it does**: Provides a containerized NextGen framework environment with all dependencies pre-installed.
 
@@ -86,7 +85,7 @@ uvx ngiab-cal /path/to/data -g 10154200 --run -i 100
 
 **Usage**: Automatically used by the Python CLI tools when you use the `--run` flag.
 
-## 4. [NGEN-Cal Docker Image](https://github.com/skoriche/NGIAB-Calibration-DevCon25/tree/main/tools)
+## 4. [NGEN-Cal Docker Image](https://github.com/skoriche/EWRI2026_NextGen_Workshop/tree/main/tools)
 
 **What it does**: Specialized container for running the calibration algorithms and analysis.
 
@@ -96,7 +95,7 @@ uvx ngiab-cal /path/to/data -g 10154200 --run -i 100
 - Analysis and plotting tools
 - Statistical evaluation functions
 
-**Docker Hub**: `awiciroh/ngiab-cal:ewri`
+**Docker Hub**: `awiciroh/ngiab-cal`
 
 **Usage**: 
 - Automatically launched by `ngiab-cal` when running calibrations
@@ -104,9 +103,9 @@ uvx ngiab-cal /path/to/data -g 10154200 --run -i 100
 
 ## 5. [NGIAB-Spotpy / ewri_cal (Python script)](https://github.com/JoshCu/ewri_cal)
 
-**What it does**: An alternative, script-first calibration harness built on [SpotPy](https://spotpy.readthedocs.io/), with every iteration streamed to TensorBoard.
+**What it does**: An alternative, script-first calibration tool built on [SpotPy](https://spotpy.readthedocs.io/), with every iteration streamed to TensorBoard.
 
-> ⚠️ **Note**: This is the **only calibration option available on the 2i2c JupyterHub** (the Docker-backed `ngiab-cal` workflow above does not run there). It also works locally as an alternative to `ngiab-cal`.
+> ⚠️ **Note**: This is the **only calibration option available on the workshop 2i2c Image** (the Docker-backed `ngiab-cal` workflow above does not run there). It also works locally as an alternative to `ngiab-cal`.
 
 **Key Features**:
 - Live TensorBoard dashboards: objective value (KGE/NSE/RMSE), per-parameter traces, periodic hydrographs
@@ -115,20 +114,38 @@ uvx ngiab-cal /path/to/data -g 10154200 --run -i 100
 - All user-tunable settings (gage, dates, parameter ranges) live at the top of `main.py`
 - Based on spotpy which provides many more calibration algorithms and objective functions.
 
+> 📖 **Full guide**: [NGIAB-Spotpy wiki page](spotpy)
+
 **Example Usage (on 2i2c)**:
+First launch the image and open a new terminal on 2i2c.   
+
 ```bash
-cd /ewri_cal
 uv run python main.py
 ```
 
-**Example Usage (local)**:
+**Example Usage (local without jupyterlab)**:
 ```bash
 git clone https://github.com/JoshCu/ewri_cal && cd ewri_cal && uv sync
 uv run python main.py
 tensorboard --logdir ~/logs   # in a second terminal
 ```
+<details><summary>X86 only (no apple silicon macs) local jupyterlab execution</summary>
 
-> 📖 **Full guide**: [NGIAB-Spotpy wiki page](spotpy)
+
+**Example Usage (local with jupyterlab)**:
+Run the command below then got to [http://localhost:8888/](http://localhost:8888/) in a browser
+```bash
+docker run -p 8888:8888 awiciroh/ewri_cal jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --NotebookApp.to
+ken='' --NotebookApp.password=''
+```
+To add your own data, mount a data folder by adding this to the command above `-v "$HOME/ngiab_data_preprocess:/ewri_cal/data/"`
+```bash
+docker run -p 8888:8888 -v "$HOME/ngiab_data_preprocess:/ewri_cal/data/" awiciroh/ewri_cal jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --NotebookApp.to
+ken='' --NotebookApp.password=''
+```
+</details>
+
+
 
 ## How They Work Together
 
@@ -140,61 +157,6 @@ The tools follow a logical sequence:
 4. **Parameter Optimization**: `NGEN-Cal Docker Image` performs the calibration
 5. **Results Processing**: Generated outputs include plots, metrics, and updated configurations
 
-## Installation Requirements
 
-**This workshop requires Docker and UV.**
-
-> 📋 **For detailed setup instructions**: [Pre-Workshop Checklist](Pre-Workshop-Checklist)
-
-The Python packages are automatically downloaded and run using `uvx`, and Docker images are automatically pulled when needed.
-
-## Advanced Usage
-
-### Development Mode
-
-If you want to modify the tools, see [Development Setup](Development-Setup) for:
-- Building custom Docker images
-- Installing tools locally for development
-- Understanding tool interactions
-- Creating modified workflows
-
-### Tool Interaction Diagram
-
-```mermaid
-flowchart TD
-    subgraph "Python CLI Tools"
-        A[ngiab_data_preprocess]
-        B[ngiab-cal]
-    end
-
-    subgraph "Docker Images"
-        E[NGIAB Image<br/>NextGen Framework]
-        F[NGEN-Cal Image<br/>Calibration Tools]
-    end
-
-    subgraph "Build Sources"
-        C[NGIAB-CloudInfra<br/>Docker Build]
-        D[ngen-cal<br/>Calibration Code]
-    end
-
-    A -->|"--run command"| E
-    B -->|"--run command"| F
-    C -->|"builds"| E
-    E -->|"base for"| F
-    D -->|"builds + installs"| F
-
-    style A fill:#d8a0df,stroke:#333,stroke-width:2px
-    style B fill:#a0c4ff,stroke:#333,stroke-width:2px
-    style C fill:#a0dfa0,stroke:#333,stroke-width:2px
-    style D fill:#ffb6a0,stroke:#333,stroke-width:2px
-    style E fill:#f0f0f0,stroke:#333,stroke-width:2px
-    style F fill:#f0f0f0,stroke:#333,stroke-width:2px
-```
-
----
-
-**Having issues?** Check the [Troubleshooting Guide](Troubleshooting) for solutions.
-
-**Ready to use these tools?** Head to the [Quickstart Guide](Quickstart-Guide) to start your first calibration!
 
 [Back to Home](Home)

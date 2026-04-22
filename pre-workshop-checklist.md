@@ -75,16 +75,30 @@ uv --version
 <details>
 <summary><strong>🪟 Windows (WSL2) Installation</strong></summary>
 
-#### Enable WSL2
+#### Install WSL2
 1. Open PowerShell as Administrator and run:
 ```powershell
 wsl --install
 ```
+> This command will enable the features necessary to run WSL and install the Ubuntu distribution of Linux. ([This default distribution can be changed](https://learn.microsoft.com/en-us/windows/wsl/basic-commands#install)).
 2. Restart your computer
 3. Set up your Linux distribution (Ubuntu recommended)
 
+Full installation guide [learn.microsoft](https://learn.microsoft.com/en-us/windows/wsl/install)
+
+<details>
+<summary><h2>How to find your linux home directory</h2></summary>
+
+On the left hand side -> Linux -> Ubuntu -> home -> username  
+To add it to the sidebar, right-click pin to quick access 
+
+![](./images/wsl_home_dir.png)
+
+
+<details>
+
 #### Install Docker Desktop
-1. Download [Docker Desktop for Windows](https://docs.docker.com/desktop/install/windows-install/)
+1. Download [Docker Desktop for Windows](https://docs.docker.com/desktop/features/wsl/#turn-on-docker-desktop-wsl-2)
 2. Install with WSL2 backend enabled
 3. In Docker Desktop settings, ensure "Use the WSL 2 based engine" is checked
 
@@ -92,7 +106,7 @@ wsl --install
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 #To add $HOME/.local/bin to your PATH, either restart your shell or run:
-    source $HOME/.local/bin/env #(sh, bash, zsh)
+    source $HOME/.local/bin/env # (sh, bash, zsh)
     #source $HOME/.local/bin/env.fish (fish)
 ```
 
@@ -108,50 +122,41 @@ uv --version
 For those who prefer to use their local machine or want a complete development environment:
 
 * **Git**: For cloning repositories
-* **Python 3.11+**: While not required (UV handles Python), useful for local development
+* **Python 3.11+**: Manual install is not required if using UV to handle Python
 * **IDE or Code Editor**: Your preferred editor (e.g., VSCode, PyCharm, Sublime Text, Vim)
 
 ## Workshop Access
 
-### Jetstream Virtual Machines
-
-Workshop participants will be provided with access to a Virtual Machine (VM) on NSF Jetstream, which will have all necessary software and packages pre-installed.
-
-**Important**: Detailed instructions for accessing the VM will be emailed to registered attendees before the conference.
-
-To connect to your Jetstream instance:
-```bash
-ssh -L 5906:localhost:5906 exouser@IP-ADDRESS #000.000.000.000
-```
+## check back for 2i2c access details
 
 ### Local Setup Option
 
-If you prefer to use your local machine:
+To use your local machine:
 
 0. **Create your own data**
    ```bash
-   uvx --from ngiab_data_preprocess cli -i gage-10154200 --start 2007-10-01 --end 2013-09-30 -srf --source aorc
-   # the last line of the output will give you the folder
-   #2025-06-17 10:04:01,856 - INFO - Output folder: file:////mnt/cal_testing/gage-10154200
+   uvx ngiab-prep -i gage-02450250 --start 2007-10-01 --end 2013-09-30 -srf --source aorc
+   # the last line of the output will give you the folder e.g.
+   # 2026-06-17 10:04:01,856 - INFO - Output folder: file:////home/username/ngiab_data_preprocess/gage-02450250
+   # 2i2c 
+   # 2026-06-17 10:04:01,856 - INFO - Output folder: file:////home/jovyan/ewri_cal/data/gage-02450250
    ```
 
 1. **(Backup) Download workshop data**:
    ```bash
-   wget https://communityhydrofabric.s3.us-east-1.amazonaws.com/example_data/provo-10154200.tar.gz
-   tar -xzf provo-10154200.tar.gz
+   wget https://ciroh-awi-ewri-data.s3.us-east-1.amazonaws.com/EWRI26_USGS_02450250.tar.gz
+   tar -xzf EWRI26_USGS_02450250.tar.gz
    ```
-   or [click here to download](https://communityhydrofabric.s3.us-east-1.amazonaws.com/example_data/provo-10154200.tar.gz)
+   or [click here to download](https://ciroh-awi-ewri-data.s3.us-east-1.amazonaws.com/EWRI26_USGS_02450250.tar.gz)
 
 2. **Pre-download Docker image** (optional, speeds up first run):
    ```bash
    docker pull awiciroh/ngiab-cal
    ```
 
-## Optional Accounts
-
-* **GitHub account**: For accessing repositories and potential collaborative tasks
-
-## Verification Steps
+---
+# Verification Steps
+---
 
 Before the workshop, please verify your setup:
 
@@ -171,8 +176,6 @@ Before the workshop, please verify your setup:
    uvx ngiab-cal --help
    ```
 
-## Troubleshooting
 
-Having issues with setup? Check our [Troubleshooting Guide](Troubleshooting) or [contact us](Contact-and-Acknowledgment) for help.
 
 [Back to Home](Home)

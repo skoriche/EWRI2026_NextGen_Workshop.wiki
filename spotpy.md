@@ -4,7 +4,7 @@
 [![NGIAB](https://img.shields.io/badge/NGIAB-Ecosystem-2496ED.svg)](https://ngiab.ciroh.org/)
 [![Spotpy](https://img.shields.io/badge/SpotPy-Calibration-orange.svg)](https://spotpy.readthedocs.io/)
 
-An alternative, script-first calibration harness for NGIAB built on [SpotPy](https://spotpy.readthedocs.io/). This is the **only calibration option available on the 2i2c JupyterHub**, and it also runs locally. Every iteration is streamed to TensorBoard — metrics, sampled parameters, and periodic hydrographs.
+An alternative, script-first calibration tool for NGIAB built on [SpotPy](https://spotpy.readthedocs.io/). This is the **only calibration option available on the 2i2c JupyterHub**, and it also runs locally. Every iteration is streamed to TensorBoard — metrics, sampled parameters, and periodic hydrographs.
 
 > 🔗 **Source:** [github.com/JoshCu/ewri_cal](https://github.com/JoshCu/ewri_cal) (preview of the tool that will publish to [CIROH-UA/NGIAB-Spotpy](https://github.com/CIROH-UA/NGIAB-Spotpy))
 
@@ -23,7 +23,6 @@ An alternative, script-first calibration harness for NGIAB built on [SpotPy](htt
 The 2i2c image ships with this repo at `/ewri_cal/`, dependencies installed, and all three workshop gages pre-extracted under `data/` (as `EWRI26_USGS_<id>/`). No download step needed.
 
 ```bash
-cd /ewri_cal
 uv run python main.py
 ```
 

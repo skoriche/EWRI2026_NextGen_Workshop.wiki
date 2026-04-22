@@ -1,16 +1,15 @@
 # NGIAB Calibration Workshop
 
 ### Overview
-* [Home](Home)
 * [Pre-Workshop Checklist](Pre-Workshop-Checklist)
 * [Tools and Modules](Tools-and-Modules)
 
 ### Running NextGen
-* [data preparation](Workflow-Process)
+* [data preparation](data-preparation)
 * [guide script](running-ngiab)
 
 ### ngen-cal Instructions
-* [configuration](Workflow-Process)
+* [configuration](ngen-cal-config)
 * [folder structure](Directory-Structure)
 * [ngen-cal](Step-by-Step-Instructions)
 

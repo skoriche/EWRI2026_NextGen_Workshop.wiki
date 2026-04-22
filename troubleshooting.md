@@ -189,7 +189,7 @@ Common causes:
 
 If you're still experiencing issues:
 
-1. **Check existing solutions**: Search [GitHub Issues](https://github.com/skoriche/NGIAB-Calibration-DevCon25/issues)
+1. **Check existing solutions**: Search [GitHub Issues](https://github.com/skoriche/EWRI2026_NextGen_Workshop/issues)
 2. **Create a new issue**: Include:
    - Error message (full text)
    - Command you ran

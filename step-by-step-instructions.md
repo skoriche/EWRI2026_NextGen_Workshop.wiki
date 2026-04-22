@@ -16,27 +16,25 @@ This section provides detailed guidance through the calibration workshop using t
 
 **Create your own data**
 ```bash
-uvx --from ngiab_data_preprocess cli -i gage-10154200 --start 2007-10-01 --end 2013-09-30 -srf --source aorc
-# the last line of the output will give you the folder
-#2025-06-17 10:04:01,856 - INFO - Output folder: file:////mnt/cal_testing/gage-10154200
+uvx ngiab-prep -i gage-02450250 --start 2007-10-01 --end 2013-09-30 -srf --source aorc -o EWRI26_USGS_02450250
 ```
 
 **Backup: Download Data (Local/Other Systems)**
 ```bash
 # Download and extract the workshop data
-wget https://communityhydrofabric.s3.us-east-1.amazonaws.com/example_data/provo-10154200.tar.gz
-tar -xzf provo-10154200.tar.gz
+wget https://ciroh-awi-ewri-data.s3.us-east-1.amazonaws.com/EWRI26_USGS_02450250.tar.gz
+tar -xzf EWRI26_USGS_02450250.tar.gz
 ```
 
 ### Verify Data Structure
 ```bash
-ls -la provo-10154200
+ls -la EWRI26_USGS_02450250
 # You should see: config/, forcings/, metadata/, outputs/
 ```
 
 ## Understanding the Dataset
 
-The workshop uses data for **USGS gauge 10154200 (Provo River)**. This dataset has been pre-processed and includes:
+The workshop uses data for **USGS gauge 02450250 (Sipsey River)**. This dataset has been pre-processed and includes:
 
 - **Hydrofabric data**: Catchment and network information
 - **Forcing data**: Meteorological inputs (AORC data)
@@ -47,7 +45,7 @@ The workshop uses data for **USGS gauge 10154200 (Provo River)**. This dataset h
 
 1. **Generate the calibration setup**:
    ```bash
-   uvx ngiab-cal provo-10154200 -g 10154200 -i 4
+   uvx ngiab-cal EWRI26_USGS_02450250 -g 02450250 -i 4
    ```
 
    This command will:
@@ -58,7 +56,7 @@ The workshop uses data for **USGS gauge 10154200 (Provo River)**. This dataset h
 
 2. **Examine the created structure**:
    ```bash
-   ls -la provo-10154200/calibration/
+   ls -la EWRI26_USGS_02450250/calibration/
    ```
 
    You should see:
@@ -73,7 +71,7 @@ The workshop uses data for **USGS gauge 10154200 (Provo River)**. This dataset h
 
 3. **Review the calibration configuration**:
    ```bash
-   less provo-10154200/calibration/ngen_cal_conf.yaml
+   less EWRI26_USGS_02450250/calibration/ngen_cal_conf.yaml
    ```
 
    Key settings in this file include:
@@ -84,7 +82,7 @@ The workshop uses data for **USGS gauge 10154200 (Provo River)**. This dataset h
 
 4. **Check observation data**:
    ```bash
-   head provo-10154200/calibration/obs_hourly_discharge.csv
+   head EWRI26_USGS_02450250/calibration/obs_hourly_discharge.csv
    ```
 
 ## Running the Calibration Process
@@ -94,7 +92,7 @@ The workshop uses data for **USGS gauge 10154200 (Provo River)**. This dataset h
 For a quick test to understand the workflow:
 
 ```bash
-uvx ngiab-cal provo-10154200 -g 10154200 --run -i 4
+uvx ngiab-cal EWRI26_USGS_02450250 -g 02450250 --run -i 4
 ```
 
 This runs a 4-iteration calibration (takes ~12 minutes with 16 cores).
@@ -104,7 +102,7 @@ This runs a 4-iteration calibration (takes ~12 minutes with 16 cores).
 For a more thorough calibration:
 
 ```bash
-uvx ngiab-cal provo-10154200 -g 10154200 --run -i 100
+uvx ngiab-cal EWRI26_USGS_02450250 -g 02450250 --run -f -i 100
 ```
 
 This runs 100 iterations (varies with system resources but iteration time is consistent enough to estimate the total time required).
@@ -115,10 +113,10 @@ You can customize the calibration with additional parameters:
 
 ```bash
 # Specify warmup period (days) and calibration/validation split
-uvx ngiab-cal provo-10154200 -g 10154200 --run -i 50 -w 365 --calibration_ratio 0.7
+uvx ngiab-cal EWRI26_USGS_02450250 -g 02450250 --run -i 50 -w 365 --calibration_ratio 0.7
 
 # Force recreation of calibration config
-uvx ngiab-cal provo-10154200 -g 10154200 -f --run -i 50
+uvx ngiab-cal EWRI26_USGS_02450250 -g 02450250 -f --run -i 50
 ```
 
 **Parameter explanations:**
@@ -145,10 +143,10 @@ If you run the task in the background, monitor progress:
 
 ```bash
 # Watch the main calibration log
-tail -f provo-10154200/calibration/Output/Calibration_Run/ngen_*/ngen.log
+tail -f EWRI26_USGS_02450250/calibration/Output/Calibration_Run/ngen_*/ngen.log
 
 # Check calibration status
-ls provo-10154200/calibration/Output/Calibration_Run/
+ls EWRI26_USGS_02450250/calibration/Output/Calibration_Run/
 ```
 
 ### Understanding Log Output
@@ -167,7 +165,7 @@ After calibration completes, examine the results:
 
 ```bash
 # List all generated plots
-ls -la provo-10154200/calibration/Output/Calibration_Run/ngen_*/Plot_Iteration/
+ls -la EWRI26_USGS_02450250/calibration/Output/Calibration_Run/ngen_*/Plot_Iteration/
 ```
 
 **Key output files:**
@@ -184,10 +182,10 @@ View the final calibrated parameters:
 
 ```bash
 # Show the best parameters from calibration
-cat provo-10154200/calibration/Output/Calibration_Run/ngen_*/*_params_iteration.csv | tail -n 1
+cat EWRI26_USGS_02450250/calibration/Output/Calibration_Run/ngen_*/*_params_iteration.csv | tail -n 1
 
 # View the calibrated parameters file
-cat provo-10154200/config/calibrated_params.json
+cat EWRI26_USGS_02450250/config/calibrated_params.json
 ```
 
 ### Performance Metrics
@@ -196,63 +194,36 @@ Check calibration performance:
 
 ```bash
 # View metrics evolution
-head -5 provo-10154200/calibration/Output/Calibration_Run/ngen_*/*_metrics_iteration.csv
-tail -5 provo-10154200/calibration/Output/Calibration_Run/ngen_*/*_metrics_iteration.csv
+head -5 EWRI26_USGS_02450250/calibration/Output/Calibration_Run/ngen_*/*_metrics_iteration.csv
+tail -5 EWRI26_USGS_02450250/calibration/Output/Calibration_Run/ngen_*/*_metrics_iteration.csv
 ```
 
 ## Applying Calibrated Parameters
 
 The calibration process automatically creates updated configuration files with the best parameters:
 
-1. **Calibrated parameters**: `provo-10154200/config/calibrated_params.json`
-2. **Updated model configs**: Individual catchment configuration files in `provo-10154200/config/cat_config/`
+1. **Calibrated parameters**: `EWRI26_USGS_02450250/config/calibrated_params.json`
 
-These can be used for future model runs with the calibrated parameters.
+If ngiab-cal is run using `--run` they will automatically be added to the realization too
+```bash
+uvx ngiab-cal EWRI26_USGS_02450250 -g 02450250 --run -i 100
+```
+2. **NextGen Realization**: `EWRI26_USGS_02450250/config/realization.json`
 
-## Running Validation
-
-After calibration, you can run validation using the calibrated parameters:
-
-1. **Check validation setup**:
-   ```bash
-   ls -la provo-10154200/calibration/Output/Validation_Run/
-   ```
-
-2. **Run validation** (if validation scripts are available):
-   ```bash
-   cd provo-10154200/calibration/Output/Validation_Run/
-   # Follow validation-specific instructions
-   ```
-
-## Interpreting Results
-
-### Good Calibration Indicators
-
-- **Objective function improvement**: Should maximize [minimize] over iterations, depending on the chosen optimization.
-- **Parameter convergence**: Parameters should stabilize toward the end
-- **Visual fit**: Hydrograph should match observed data reasonably well
-- **Performance metrics**: NSE > 0.5, lower RMSE values
-
-### Common Issues and Solutions
-
-> 🔧 **Having problems?** See our [Troubleshooting Guide](Troubleshooting) for detailed solutions.
 
 **Quick tips:**
 - **Poor convergence**: Increase iterations or check parameter bounds
 - **High computation time**: Start with fewer iterations for testing
-- **Calibration fails**: Check Docker status, data structure, missing values, ...
 
 ## Next Steps
 
-1. **Experiment with parameters**: Modify `provo-10154200/calibration/ngen_cal_conf.yaml` and re-run
+1. **Experiment with parameters**: Modify `EWRI26_USGS_02450250/calibration/ngen_cal_conf.yaml` and re-run
 2. **Try different time periods**: Adjust calibration and validation periods
 3. **Explore regionalization**: Apply calibrated parameters to nearby ungauged basins
 4. **Development**: See [Development Setup](Development-Setup) for code modifications
 
 ---
 
-For a quicker start, see our [Quickstart Guide](Quickstart-Guide).
 
-For understanding the underlying workflow, see [Workflow Process](Workflow-Process).
 
 [Back to Home](Home)
