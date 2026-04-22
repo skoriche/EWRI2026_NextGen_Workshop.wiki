@@ -1,6 +1,6 @@
 # Tools and Modules
 
-This workshop leverages containerized environments and Python CLI tools to ensure consistency and ease of use. There are four tools [two containerized based and two python CLI based] used in combination to carry out the calibration workflow in the NGIAB ecosystem.
+This workshop leverages containerized environments and Python CLI tools to ensure consistency and ease of use. The main calibration workflow uses four tools [two containerized based and two python CLI based]. An additional **SpotPy-based script (`ewri_cal`)** is also provided as an alternative — it's the only calibration option available on the 2i2c JupyterHub and can also be used locally. See section 5 below or the dedicated [NGIAB-Spotpy page](spotpy) for details.
 
 > 💡 **Just want to get started?** The [Quickstart Guide](Quickstart-Guide) shows you how to use these tools without needing to install them!
 
@@ -101,6 +101,34 @@ uvx ngiab-cal /path/to/data -g 10154200 --run -i 100
 **Usage**: 
 - Automatically launched by `ngiab-cal` when running calibrations
 - Manual usage via docker run command
+
+## 5. [NGIAB-Spotpy / ewri_cal (Python script)](https://github.com/JoshCu/ewri_cal)
+
+**What it does**: An alternative, script-first calibration harness built on [SpotPy](https://spotpy.readthedocs.io/), with every iteration streamed to TensorBoard.
+
+> ⚠️ **Note**: This is the **only calibration option available on the 2i2c JupyterHub** (the Docker-backed `ngiab-cal` workflow above does not run there). It also works locally as an alternative to `ngiab-cal`.
+
+**Key Features**:
+- Live TensorBoard dashboards: objective value (KGE/NSE/RMSE), per-parameter traces, periodic hydrographs
+- Choice of DDS or SCE search algorithms
+- Auto-selects backend: native MPI on 2i2c, Docker locally, optional experimental Rust backend
+- All user-tunable settings (gage, dates, parameter ranges) live at the top of `main.py`
+- Based on spotpy which provides many more calibration algorithms and objective functions.
+
+**Example Usage (on 2i2c)**:
+```bash
+cd /ewri_cal
+uv run python main.py
+```
+
+**Example Usage (local)**:
+```bash
+git clone https://github.com/JoshCu/ewri_cal && cd ewri_cal && uv sync
+uv run python main.py
+tensorboard --logdir ~/logs   # in a second terminal
+```
+
+> 📖 **Full guide**: [NGIAB-Spotpy wiki page](spotpy)
 
 ## How They Work Together
 

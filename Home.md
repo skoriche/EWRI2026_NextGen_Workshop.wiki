@@ -64,6 +64,7 @@ This comprehensive, half-day workshop provides a deep dive into the Next-Generat
 
 - [NGIAB Website](https://ngiab.ciroh.org)
 - [NGIAB 101 Training Module](https://docs.ciroh.org/training-NGIAB-101/)
+- [NGIAB-Spotpy (ewri_cal)](../../wiki/spotpy) - SpotPy-based calibration with live TensorBoard dashboards (only option on 2i2c, also runs locally)
 - [Development Setup](../../wiki/Development-Setup) - Modify and extend tools
 
 <details>
@@ -78,6 +79,7 @@ This comprehensive, half-day workshop provides a deep dive into the Next-Generat
 | [**NGIAB-Cal**](https://github.com/CIROH-UA/ngiab-cal/tree/19d5ded2ae365f333b0ac6a971c2e7028c7014a4) | Configure and run calibration | Python CLI |
 | [**NGIAB**](https://github.com/CIROH-UA/NGIAB-CloudInfra/tree/41570096a5273393f2e3a0121d02e643bc6ce34d) | NextGen framework container | Docker Image |
 | [**NGEN-Cal**](https://github.com/CIROH-UA/ngen-cal/tree/f450a9d2e992adf0e110711c559551623b73932d) | Calibration algorithms and analysis | Docker Image |
+| [**NGIAB-Spotpy (ewri_cal)**](https://github.com/JoshCu/ewri_cal) | Script-first SpotPy calibration with TensorBoard — **required on 2i2c**, optional locally | Python script |
 
 > 🔧 **Learn more**: [Tools and Modules](../../wiki/Tools-and-Modules)  
 
