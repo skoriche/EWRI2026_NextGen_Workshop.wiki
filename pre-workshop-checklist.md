@@ -12,6 +12,12 @@ It is recommended that participants have:
 * **Terminal:** Comfort working with a command-line interface.
 * **NextGen Framework:** Prior exposure to the NextGeneration Water Resource Modeling Framework (NextGen Framework) or familiarity with the NGIAB 101 content recommended (see [NGIAB 101 Workshop Materials](https://github.com/CIROH-UA/training-NGIAB-101.git))
 
+## 💻 Hardware Requirements
+
+* **Personal Laptop:** Participants must bring their own laptop with the software listed below pre-installed.
+* **Power Adapter:** Don't forget your charger!
+* **Internet:** Ensure your laptop can connect to the venue's Wi-Fi.
+
 ## 🛠 Required Software
 
 ### Minimum Requirements
