@@ -1,8 +1,8 @@
-# Pre-Workshop Checklist
+# 📋 Pre-Workshop Checklist
 
 This page outlines the prerequisites and setup requirements for the NGIAB ecosystem for EWRI 2026 NextGen Workshop.
 
-## Knowledge and Experience
+## 🧠 Knowledge and Experience
 
 It is recommended that participants have:
 
@@ -122,14 +122,14 @@ For those who prefer to use their local machine or want a complete development e
 * **Python 3.11+**: Manual install is not required if using UV to handle Python
 * **IDE or Code Editor**: Your preferred editor (e.g., VSCode, PyCharm, Sublime Text, Vim)
 
-## Workshop Access
+## ☁️ Cloud Infrastructure Access
 
-### 2i2c access details
+### 2i2c access details [Available for this workshop]
 
 > [!IMPORTANT]
 > **2i2c Access:** Please check back here closer to the workshop date for specific 2i2c cloud environment login details.
 
-### Local Setup Option
+## 💻 Personal [Local] Computer Setup Option
 
 To use your local machine:
 
@@ -155,7 +155,7 @@ To use your local machine:
    ```
 
 ---
-# Verification Steps
+# ✅ Verification Steps
 ---
 
 Before the workshop, please verify your setup:
