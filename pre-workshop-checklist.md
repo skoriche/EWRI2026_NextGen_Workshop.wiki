@@ -1,18 +1,18 @@
 # Pre-Workshop Checklist
 
-This page contains all prerequisites and setup requirements for the NGIAB Calibration workshop.
+This page outlines the prerequisites and setup requirements for the NGIAB ecosystem for EWRI 2026 NextGen Workshop.
 
 ## Knowledge and Experience
 
 It is recommended that participants have:
 
-* Familiarity with using Python
-* Experience with Git and GitHub for version control
-* Some prior knowledge of Docker concepts and basic commands
-* Comfort working with a command line/terminal interface
-* Prior exposure to the NextGeneration Water Resource Modeling Framework (NextGen Framework) OR completion of/familiarity with the NGIAB 101 workshop content (see [NGIAB 101 Workshop Materials](https://github.com/CIROH-UA/training-NGIAB-101.git))
+* **Python:** Familiarity with basic syntax and environments.
+* **Version Control:** Experience with Git and GitHub.
+* **Containerization:** Basic understanding of Docker concepts.
+* **Terminal:** Comfort working with a command-line interface.
+* **NextGen Framework:** Prior exposure to the NextGeneration Water Resource Modeling Framework (NextGen Framework) or familiarity with the NGIAB 101 content recommended (see [NGIAB 101 Workshop Materials](https://github.com/CIROH-UA/training-NGIAB-101.git))
 
-## Required Software
+## 🛠 Required Software
 
 ### Minimum Requirements
 
@@ -86,17 +86,6 @@ wsl --install
 
 Full installation guide [learn.microsoft](https://learn.microsoft.com/en-us/windows/wsl/install)
 
-<details>
-<summary><h2>How to find your linux home directory</h2></summary>
-
-On the left hand side -> Linux -> Ubuntu -> home -> username  
-To add it to the sidebar, right-click pin to quick access 
-
-![](./images/wsl_home_dir.png)
-
-
-<details>
-
 #### Install Docker Desktop
 1. Download [Docker Desktop for Windows](https://docs.docker.com/desktop/features/wsl/#turn-on-docker-desktop-wsl-2)
 2. Install with WSL2 backend enabled
@@ -115,9 +104,17 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 docker --version
 uv --version
 ```
+
+### How to find your linux home directory
+
+On the left hand side -> Linux -> Ubuntu -> home -> username  
+To add it to the sidebar, right-click pin to quick access 
+
+![](./images/wsl_home_dir.png)
+
 </details>
 
-### Additional Software (Optional)
+## Additional Software (Optional)
 
 For those who prefer to use their local machine or want a complete development environment:
 
@@ -127,7 +124,10 @@ For those who prefer to use their local machine or want a complete development e
 
 ## Workshop Access
 
-## check back for 2i2c access details
+### 2i2c access details
+
+> [!IMPORTANT]
+> **2i2c Access:** Please check back here closer to the workshop date for specific 2i2c cloud environment login details.
 
 ### Local Setup Option
 
