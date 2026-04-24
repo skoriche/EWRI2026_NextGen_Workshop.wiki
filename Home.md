@@ -8,7 +8,7 @@
 * [guide script](running-ngiab)
 
 ### ngen-cal Instructions
-* [configuration](Workflow-Process)
+* [configuration](ngen-cal-config)
 * [folder structure](Directory-Structure)
 * [ngen-cal](Step-by-Step-Instructions)
 
