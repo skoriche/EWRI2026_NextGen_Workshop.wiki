@@ -4,7 +4,7 @@
 * [Tools and Modules](Tools-and-Modules)
 
 ### Running NextGen
-* [data preparation](Workflow-Process)
+* [data preparation](data-preparation)
 * [guide script](running-ngiab)
 
 ### ngen-cal Instructions
