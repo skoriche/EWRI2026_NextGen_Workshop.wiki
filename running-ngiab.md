@@ -8,7 +8,7 @@ cd NGIAB-CloudInfra
 ```bash
 git clone https://github.com/matt-nws/NGIAB-CloudInfra.git
 cd NGIAB-CloudInfra
-git checkout guidesh-podman-support
+rm ./guide.sh && wget https://raw.githubusercontent.com/mattw-nws/NGIAB-CloudInfra/refs/heads/guidesh-podman-support/guide.sh
 ./guide.sh -p
 ```
 [more details here](https://github.com/CIROH-UA/NGIAB-CloudInfra/blob/main/docs/03_01_CONTAINERS.md#running-from-a-guide-script)
