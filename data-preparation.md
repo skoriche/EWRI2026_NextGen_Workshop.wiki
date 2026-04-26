@@ -30,7 +30,12 @@ Once the core data is processed, this stage focuses on generating the specific c
 uvx ngiab-prep -i gage-02450250 --start 2022-01-01 --end 2022-02-28 -sfr --source aorc 
 ```
 
+### CLI Command Example for map selection
 
+```bash
+# Example: Prepare data for USGS gage 02450250 for Jan 1, 2022, to Feb 28, 2022, using AORC source,
+uvx --from ngiab-prep map_app
+```
 
 
 [Back to Home](Home)
