@@ -4,6 +4,13 @@ git clone https://github.com/CIROH-UA/NGIAB-CloudInfra.git
 cd NGIAB-CloudInfra
 ./guide.sh
 ```
+# for podman run this
+```bash
+git clone https://github.com/matt-nws/NGIAB-CloudInfra.git
+cd NGIAB-CloudInfra
+git checkout guidesh-podman-support
+./guide.sh -p
+```
 [more details here](https://github.com/CIROH-UA/NGIAB-CloudInfra/blob/main/docs/03_01_CONTAINERS.md#running-from-a-guide-script)
 
 # Screenshots of the guide script workflow
