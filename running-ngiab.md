@@ -6,10 +6,9 @@ cd NGIAB-CloudInfra
 ```
 # for podman run this
 ```bash
-git clone https://github.com/matt-nws/NGIAB-CloudInfra.git
+git clone https://github.com/joshcu/NGIAB-CloudInfra.git
 cd NGIAB-CloudInfra
-rm ./guide.sh && wget https://raw.githubusercontent.com/mattw-nws/NGIAB-CloudInfra/refs/heads/guidesh-podman-support/guide.sh
-./guide.sh -p
+./guide.sh
 ```
 
 # visualise in browser
